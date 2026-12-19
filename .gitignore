@@ -1,0 +1,21 @@
+# Local and generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.zip
+repro_*/
+reproduction_*/
+results_reproduction/

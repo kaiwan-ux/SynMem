@@ -1,0 +1,7 @@
+model,comparison,n,both_correct,synmem_only,comparison_only,both_wrong,delta_pp,cluster_count,cluster_bootstrap_lo,cluster_bootstrap_hi,exact_mcnemar_p,p_note
+openai/gpt-oss-120b,synmem_minus_lossy,8,1,1,0,6,12.5,8,,,1.0,exploratory; independent-task assumption
+openai/gpt-oss-120b,synmem_minus_raw,8,2,0,0,6,0.0,8,,,1.0,exploratory; independent-task assumption
+openai/gpt-oss-120b,synmem_minus_no_memory,8,0,2,0,6,25.0,8,,,0.5,exploratory; independent-task assumption
+qwen/qwen3.8-27b,synmem_minus_lossy,8,2,0,0,6,0.0,8,,,1.0,exploratory; independent-task assumption
+qwen/qwen3.8-27b,synmem_minus_raw,8,2,0,0,6,0.0,8,,,1.0,exploratory; independent-task assumption
+qwen/qwen3.8-27b,synmem_minus_no_memory,8,0,2,0,6,25.0,8,,,0.5,exploratory; independent-task assumption

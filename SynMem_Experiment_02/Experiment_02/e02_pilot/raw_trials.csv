@@ -1,0 +1,1 @@
+case_id,sweeps,records,payload_bytes,mean_body_bytes,target_body_bytes,difference,fault,seed,method,outcome,fallback,decode_success,latency_ms,query_counts_json,python_peak_bytes,error,sql_queries,sql_rows,sql_text_bytes,sql_blob_bytes,sql_scalar_decimal_bytes,sql_logical_bytes,body_bytes,sketch_bytes,certificate_bytes,identifier_bytes,other_bytes

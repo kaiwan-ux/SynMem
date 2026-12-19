@@ -1,0 +1,86 @@
+{
+  "status": "INCOMPLETE",
+  "implementation": "original native DurableStore SQLite",
+  "source_sha256": {
+    "synmem_experiments/v2/engine.py": "d7568caccae1731bdbfcd2395f79874c95a6b64cf09374b215580277a8fbb423",
+    "synmem_experiments/prototype.py": "c34bcf2a52d80c59049bdf11f4454fb01e25b4c27a11b31b61daef4ee7c872ff",
+    "synmem_paper/evidence/implementation/syndrome.py": "7ef661ab5d6eaa5de735b8ba0841c240e7a2b16257408af7371ac8162de39e08"
+  },
+  "source_differences_from_e01": [],
+  "git_commit": null,
+  "config": {
+    "repeats": 2,
+    "sweeps": [
+      {
+        "name": "state",
+        "records": [
+          160,
+          1000
+        ],
+        "payload_bytes": [
+          1024
+        ],
+        "differences": [
+          0,
+          8,
+          64
+        ],
+        "faults": [
+          "delete"
+        ]
+      },
+      {
+        "name": "payload",
+        "records": [
+          160
+        ],
+        "payload_bytes": [
+          256,
+          4096
+        ],
+        "differences": [
+          8
+        ],
+        "faults": [
+          "delete"
+        ]
+      },
+      {
+        "name": "fault",
+        "records": [
+          160
+        ],
+        "payload_bytes": [
+          1024
+        ],
+        "differences": [
+          8
+        ],
+        "faults": [
+          "body",
+          "stale",
+          "mixed",
+          "extra"
+        ]
+      }
+    ]
+  },
+  "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+  "sqlite": "3.45.3",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+  "logical_cpu_count": 4,
+  "method_mapping": {
+    "synmem": "verified",
+    "verified_full": "scan (native conditional scan policy)",
+    "verified_index": "indexed",
+    "manifest_fetch": "full current identifier manifest + selective fetch + independent equivalent gate"
+  },
+  "timing": "perf_counter_ns, uninstrumented native recovery, warm local database; excludes setup, cache copy, oracle and accounting rerun",
+  "accounting": "separate instrumented repetition; SQL text UTF-8 + BLOB bytes + decimal numeric bytes; no row framing, pages, disk or network bytes",
+  "history": "one committed initial state; writer paused; no lifecycle update or realistic historical replay costs",
+  "memory_metric": "optional separate tracemalloc peak during invocation, excludes pre-existing cache and native allocations, not RSS",
+  "memory_enabled": true,
+  "planned_rows": 96,
+  "error": "PermissionError(13, 'Access is denied')"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "USER_ADAPTER_UNVALIDATED",
+  "adapter": "adapters.project",
+  "adapter_info": {
+    "git_commit": "unavailable in workspace",
+    "implementation": "SynMem v2 DurableStore.recover with instrumented snapshot reads",
+    "baseline_mapping": "raw, raw + scan on decode failure, verified without scan, scan, indexed, verified",
+    "sha256": {
+      "SynMem_Experiment_01\\Experiment_01\\adapters\\project.py": "70c32b24c987b3feac34fe0d411734767425fef98d2a707570f3ed869f117b2e",
+      "synmem_experiments\\v2\\engine.py": "d7568caccae1731bdbfcd2395f79874c95a6b64cf09374b215580277a8fbb423",
+      "synmem_experiments\\prototype.py": "c34bcf2a52d80c59049bdf11f4454fb01e25b4c27a11b31b61daef4ee7c872ff",
+      "synmem_paper\\evidence\\implementation\\syndrome.py": "7ef661ab5d6eaa5de735b8ba0841c240e7a2b16257408af7371ac8162de39e08"
+    }
+  },
+  "config": {
+    "slots": 160,
+    "seeds": 3,
+    "faults": [
+      "clean",
+      "delete",
+      "body",
+      "extra",
+      "stale",
+      "mixed"
+    ],
+    "counts": [
+      1,
+      8,
+      32,
+      64
+    ],
+    "availability": [
+      true,
+      false
+    ],
+    "trajectory_seeds": 2,
+    "cycles": 50,
+    "normal_count": 4,
+    "burst_count": 64
+  },
+  "python": "3.12.4",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+  "machine": "AMD64",
+  "byte_metric": "canonical body bytes returned via instrumented Authority.fetch; excludes identifiers, sketches, SQL metadata, network framing and any uninstrumented adapter traffic",
+  "refusal_policy": "retain previous observed cache for next cycle; only released maps replace it",
+  "time_metric": "in-process adapter invocation including Authority accesses; not directly comparable to original SQL timings"
+}

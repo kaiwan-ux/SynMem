@@ -1,0 +1,5 @@
+Eligible extension candidates: 215; selected 60 in original hash order.
+Original 40: 240 actual responses, 400 logical scores. Extension 60: 360 actual responses, 600 logical scores.
+Combined: 100 distinct tasks, 98 source clusters, 1000 logical scores.
+Prior effective ceiling counts: {('openai/gpt-oss-120b', 1024): 120, ('qwen/qwen3.8-27b', 1024): 113, ('qwen/qwen3.8-27b', 1000): 7}. Extension effective ceiling counts: {('openai/gpt-oss-120b', 1024): 180, ('qwen/qwen3.8-27b', 1000): 180}.
+Prior archived artifact hashes, source hashes, sample exclusions, deterministic selection, fresh native memory replay, fault masks, prompt hashes, response identities, model IDs, completion ceilings, and independently recomputed scores verified.

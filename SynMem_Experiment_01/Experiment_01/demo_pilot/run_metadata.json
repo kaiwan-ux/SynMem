@@ -1,0 +1,41 @@
+{
+  "status": "DEMO_ONLY",
+  "adapter": "adapters.demo",
+  "adapter_info": {
+    "implementation": "synthetic exact-difference demo, no SQLite or IBLT",
+    "capacity": 32
+  },
+  "config": {
+    "slots": 160,
+    "seeds": 3,
+    "faults": [
+      "clean",
+      "delete",
+      "body",
+      "extra",
+      "stale",
+      "mixed"
+    ],
+    "counts": [
+      1,
+      8,
+      32,
+      64
+    ],
+    "availability": [
+      true,
+      false
+    ],
+    "trajectory_seeds": 2,
+    "cycles": 50,
+    "normal_count": 4,
+    "burst_count": 64
+  },
+  "python": "3.12.4",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+  "machine": "AMD64",
+  "byte_metric": "canonical body bytes returned via instrumented Authority.fetch; excludes identifiers, sketches, SQL metadata, network framing and any uninstrumented adapter traffic",
+  "refusal_policy": "retain previous observed cache for next cycle; only released maps replace it",
+  "time_metric": "in-process adapter invocation including Authority accesses; not directly comparable to original SQL timings"
+}

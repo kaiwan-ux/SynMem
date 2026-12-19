@@ -1,0 +1,7 @@
+e03_lan_validation 72 exact trials, 20 paired summaries, fallback by difference {128: 6}
+verified_full_native SynMem faster 4 lower traffic 3 out of 4
+verified_index_native SynMem faster 2 lower traffic 2 out of 4
+manifest_seq SynMem faster 3 lower traffic 2 out of 4
+manifest_batch SynMem faster 1 lower traffic 2 out of 4
+inventory_batch SynMem faster 2 lower traffic 2 out of 4
+unshaped median of ping medians and median bulk ms 3.112 51.037

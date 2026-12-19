@@ -1,0 +1,7 @@
+model,comparison,n,both_correct,synmem_only,comparison_only,both_wrong,delta_pp,cluster_count,cluster_bootstrap_lo,cluster_bootstrap_hi,exact_mcnemar_p,p_note
+openai/gpt-oss-120b,synmem_minus_lossy,40,9,3,1,27,5.0,39,-5.0,15.384615384615385,,not calculated: shared source sessions
+openai/gpt-oss-120b,synmem_minus_raw,40,12,0,0,28,0.0,39,0.0,0.0,,not calculated: shared source sessions
+openai/gpt-oss-120b,synmem_minus_no_memory,40,0,12,0,28,30.0,39,15.384615384615385,45.0,,not calculated: shared source sessions
+qwen/qwen3.8-27b,synmem_minus_lossy,40,8,5,1,26,10.0,39,0.0,21.428571428571427,,not calculated: shared source sessions
+qwen/qwen3.8-27b,synmem_minus_raw,40,13,0,0,27,0.0,39,0.0,0.0,,not calculated: shared source sessions
+qwen/qwen3.8-27b,synmem_minus_no_memory,40,0,13,0,27,32.5,39,17.94871794871795,47.5,,not calculated: shared source sessions

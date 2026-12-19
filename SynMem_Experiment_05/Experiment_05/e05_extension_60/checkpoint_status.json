@@ -1,0 +1,28 @@
+{
+  "status": "COMPLETE",
+  "selected_tasks": 60,
+  "eligible_tasks": 215,
+  "planned_unique_requests": 360,
+  "saved_unique_responses": 360,
+  "remaining_unique_requests": 0,
+  "saved_by_model": {
+    "qwen/qwen3.8-27b": 180,
+    "openai/gpt-oss-120b": 180
+  },
+  "finish_reasons": {
+    "stop": 359,
+    "length": 1
+  },
+  "known_usage": {
+    "prompt_tokens": 963767,
+    "completion_tokens": 59272,
+    "total_tokens": 1023039
+  },
+  "prior_artifact_hashes_verified": true,
+  "pre_inference_native_replay_verified": 60,
+  "independent_final_audit": "PASSED",
+  "combined_main_tasks": 100,
+  "combined_source_clusters": 98,
+  "combined_unique_responses": 600,
+  "combined_logical_rows": 1000
+}

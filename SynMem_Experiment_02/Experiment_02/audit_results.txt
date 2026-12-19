@@ -1,0 +1,8 @@
+e02_pilot_valid 96 exact rows; 4 indexed setups; SynMem fallback by difference {64: 4}
+manifest_fetch 12 strata; SynMem faster 9 lower bytes 10
+verified_full 12 strata; SynMem faster 9 lower bytes 8
+verified_index 12 strata; SynMem faster 10 lower bytes 10
+e02_main 1400 exact rows; 10 indexed setups; SynMem fallback by difference {128: 28, 64: 84, 16: 1, 32: 8}
+manifest_fetch 50 strata; SynMem faster 35 lower bytes 34
+verified_full 50 strata; SynMem faster 30 lower bytes 30
+verified_index 50 strata; SynMem faster 34 lower bytes 34

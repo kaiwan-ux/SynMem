@@ -1,0 +1,18 @@
+{
+  "description": "Descriptive sensitivity excluding every Qwen task with any 1000-token-cap response; not the primary sample.",
+  "excluded_tasks": [
+    "qa_159",
+    "qa_180",
+    "qa_194",
+    "qa_223",
+    "qa_278",
+    "qa_393"
+  ],
+  "n": 34,
+  "synmem_correct": 9,
+  "lossy_correct": 7,
+  "delta_pp": 5.882352941176471,
+  "cluster_count": 33,
+  "cluster_bootstrap_lo": -5.714285714285714,
+  "cluster_bootstrap_hi": 17.647058823529413
+}

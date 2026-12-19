@@ -1,0 +1,11 @@
+model,arm,n,exact,accuracy_pct,tool_correct,abstain,invalid_json,truncated,unknown_tool,wrong_tool,wrong_arguments
+openai/gpt-oss-120b,clean,60,19,31.666666666666668,30,23,6,0,1,0,11
+openai/gpt-oss-120b,lossy,60,14,23.333333333333332,27,31,2,0,0,0,13
+openai/gpt-oss-120b,raw,60,19,31.666666666666668,30,23,6,0,1,0,11
+openai/gpt-oss-120b,synmem,60,19,31.666666666666668,30,23,6,0,1,0,11
+openai/gpt-oss-120b,no_memory,60,0,0.0,3,57,0,0,0,0,3
+qwen/qwen3.8-27b,clean,60,22,36.666666666666664,36,23,0,0,0,1,14
+qwen/qwen3.8-27b,lossy,60,18,30.0,29,30,0,1,0,0,11
+qwen/qwen3.8-27b,raw,60,22,36.666666666666664,36,23,0,0,0,1,14
+qwen/qwen3.8-27b,synmem,60,22,36.666666666666664,36,23,0,0,0,1,14
+qwen/qwen3.8-27b,no_memory,60,0,0.0,1,59,0,0,0,0,1

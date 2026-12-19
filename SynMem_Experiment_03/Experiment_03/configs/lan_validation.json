@@ -1,0 +1,14 @@
+{
+  "repeats": 3,
+  "profiles": {
+    "unshaped": {"rtt_ms": 0, "mbps": 0}
+  },
+  "workloads": [
+    {
+      "records": [1000, 10000],
+      "payload_bytes": [1024],
+      "differences": [8, 128],
+      "profiles": ["unshaped"]
+    }
+  ]
+}

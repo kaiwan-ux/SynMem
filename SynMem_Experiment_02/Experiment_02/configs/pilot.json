@@ -1,0 +1,1 @@
+{"repeats":2,"sweeps":[{"name":"state","records":[160,1000],"payload_bytes":[1024],"differences":[0,8,64],"faults":["delete"]},{"name":"payload","records":[160],"payload_bytes":[256,4096],"differences":[8],"faults":["delete"]},{"name":"fault","records":[160],"payload_bytes":[1024],"differences":[8],"faults":["body","stale","mixed","extra"]}]}

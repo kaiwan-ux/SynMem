@@ -1,0 +1,5 @@
+smoke: 7 matched cases, 42 raw rows, 42 method-stratum summaries, 35 paired summaries verified; outcomes {'exact': 23, 'refused': 19}
+pilot: 16 matched cases, 96 raw rows, 96 method-stratum summaries, 80 paired summaries verified; outcomes {'exact': 83, 'refused': 13}
+main: 220 matched cases, 1320 raw rows, 264 method-stratum summaries, 220 paired summaries verified; outcomes {'exact': 1180, 'refused': 140}
+large: 18 matched cases, 108 raw rows, 36 method-stratum summaries, 30 paired summaries verified; outcomes {'exact': 108}
+All three source hashes match the original workspace and bundled engine. All frozen configs match. Median calculations and matched outcome denominators independently recomputed from saved raw rows. Socket timing and full map equality rely on the original runtime instrumentation and evaluator.

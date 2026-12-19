@@ -1,0 +1,26 @@
+e03_loopback_pilot 36 exact trials, 30 paired summaries, fallback by difference {64: 2}
+verified_full_native SynMem faster 0 lower traffic 2 out of 6
+verified_index_native SynMem faster 3 lower traffic 4 out of 6
+manifest_seq SynMem faster 5 lower traffic 4 out of 6
+manifest_batch SynMem faster 4 lower traffic 4 out of 6
+inventory_batch SynMem faster 1 lower traffic 4 out of 6
+unshaped median of ping medians and median bulk ms 0.296 3.783
+rtt20_10m median of ping medians and median bulk ms 21.763 239.443
+e03_loopback_main 468 exact trials, 130 paired summaries, fallback by difference {32: 1, 128: 33}
+verified_full_native SynMem faster 10 lower traffic 14 out of 26
+verified_index_native SynMem faster 12 lower traffic 15 out of 26
+manifest_seq SynMem faster 23 lower traffic 15 out of 26
+manifest_batch SynMem faster 8 lower traffic 15 out of 26
+inventory_batch SynMem faster 9 lower traffic 15 out of 26
+unshaped median of ping medians and median bulk ms 0.217 2.225
+rtt20 median of ping medians and median bulk ms 21.629 27.167
+rtt80 median of ping medians and median bulk ms 81.672 92.389
+rtt20_10m median of ping medians and median bulk ms 22.056 235.384
+rtt20_100m median of ping medians and median bulk ms 21.325 46.088
+e03_loopback_large 36 exact trials, 10 paired summaries, fallback by difference {128: 3}
+verified_full_native SynMem faster 1 lower traffic 1 out of 2
+verified_index_native SynMem faster 1 lower traffic 1 out of 2
+manifest_seq SynMem faster 1 lower traffic 1 out of 2
+manifest_batch SynMem faster 1 lower traffic 1 out of 2
+inventory_batch SynMem faster 1 lower traffic 1 out of 2
+unshaped median of ping medians and median bulk ms 0.229 3.365

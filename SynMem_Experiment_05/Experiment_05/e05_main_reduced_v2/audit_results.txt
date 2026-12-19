@@ -1,0 +1,4 @@
+pilot: 8 tasks, 48 unique provider responses, 80 audited logical rows, effective caps {('qwen/qwen3.8-27b', 1024): 24, ('openai/gpt-oss-120b', 1024): 24}
+main: 40 tasks, 240 unique provider responses, 400 audited logical rows, effective caps {('openai/gpt-oss-120b', 1024): 120, ('qwen/qwen3.8-27b', 1024): 113, ('qwen/qwen3.8-27b', 1000): 7}
+Known provider usage across both completed splits: {'prompt_tokens': 754750, 'completion_tokens': 54363, 'total_tokens': 809113}
+Task / source disjointness, source hashes, prompts, response keys, effective token caps and raw score recomputation all passed.

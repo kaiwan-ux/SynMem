@@ -1,0 +1,203 @@
+"""E06: common trusted-snapshot protocol; original v2 identity and IBLT unchanged."""
+import base64, hashlib, json, socket, sqlite3, struct, sys, threading, time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+ENGINE=ROOT/'engine_source'
+EXPECTED={
+ 'synmem_experiments/v2/engine.py':'d7568caccae1731bdbfcd2395f79874c95a6b64cf09374b215580277a8fbb423',
+ 'synmem_experiments/prototype.py':'c34bcf2a52d80c59049bdf11f4454fb01e25b4c27a11b31b61daef4ee7c872ff',
+ 'synmem_paper/evidence/implementation/syndrome.py':'7ef661ab5d6eaa5de735b8ba0841c240e7a2b16257408af7371ac8162de39e08'}
+for p,h in EXPECTED.items():
+    if hashlib.sha256((ENGINE/p).read_bytes()).hexdigest()!=h: raise RuntimeError('Original engine hash mismatch: '+p)
+sys.path.insert(0,str(ENGINE/'synmem_experiments'))
+from v2.engine import DurableStore, WideIBLT, record, digest
+METHODS=('fixed_native','fixed_batch','adaptive_iblt','manifest_batch','verified_full','adaptive_manifest')
+LADDER=(58,232,928,3712)
+MAX_FRAME=256*1024*1024
+class Refusal(Exception): pass
+
+def encode(x): return json.dumps(x,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
+def send(sock,obj):
+    b=encode(obj)
+    if len(b)>MAX_FRAME: raise ValueError('frame too large')
+    data=struct.pack('!I',len(b))+b
+    sock.sendall(data)
+    return len(data)
+def receive(sock):
+    def read(n):
+        b=bytearray()
+        while len(b)<n:
+            chunk=sock.recv(min(n-len(b),65536))
+            if not chunk: raise EOFError('socket closed')
+            b.extend(chunk)
+        return b
+    n=struct.unpack('!I',read(4))[0]
+    if n>MAX_FRAME: raise ValueError('frame too large')
+    return json.loads(read(n)),n+4
+def b64(b): return base64.b64encode(b).decode('ascii')
+def valid_map(m,cert):
+    return all(DurableStore.valid(k,b) for k,b in m.items()) and digest(m).hex()==cert
+def decode(sketch,observed):
+    t=WideIBLT.deserialize(base64.b64decode(sketch,validate=True))
+    return t.subtract(WideIBLT.from_keys(observed,t.m,t.k,t.seed)).list_entries()
+
+class Client:
+    def __init__(self,port,rtt_ms,blocked=False):
+        self.sock=socket.create_connection(('127.0.0.1',port),timeout=300)
+        self.sock.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
+        self.rtt_ms=rtt_ms; self.blocked=blocked
+        self.tx=self.rx=self.rounds=0; self.server_ms=0.; self.sketch_bytes=0
+    def close(self): self.sock.close()
+    def call(self,op,**kw):
+        self.rounds+=1
+        self.tx+=send(self.sock,{'op':op,'delay_ms':self.rtt_ms,'blocked':self.blocked,**kw})
+        reply,n=receive(self.sock); self.rx+=n
+        self.server_ms+=reply['server_ms']
+        if not reply['ok']: raise Refusal(reply['error'])
+        if op=='meta' and 'sketch' in reply['data']: self.sketch_bytes+=len(base64.b64decode(reply['data']['sketch']))
+        if op=='sketch': self.sketch_bytes+=len(base64.b64decode(reply['data']['sketch']))
+        return reply['data']
+
+class Authority:
+    """Read-only SQLite snapshot on a real loopback TCP connection. No arbitrary SQL."""
+    def __init__(self,path):
+        self.path=path; self.ready=threading.Event(); self.stop=threading.Event(); self.error=None
+        self.listener=socket.socket(); self.listener.bind(('127.0.0.1',0)); self.listener.listen()
+        self.listener.settimeout(.2); self.port=self.listener.getsockname()[1]
+        self.thread=threading.Thread(target=self.serve,daemon=True); self.thread.start()
+        if not self.ready.wait(30): raise RuntimeError('server startup timeout')
+        if self.error: raise RuntimeError(self.error)
+    def close(self):
+        self.stop.set(); self.thread.join(5); self.listener.close()
+        if self.thread.is_alive(): raise RuntimeError('server did not stop')
+    def serve(self):
+        try:
+            db=sqlite3.connect(self.path)
+            ep,side,cert=db.execute('SELECT epoch,side,cert FROM meta WHERE id=1').fetchone()
+            keys=sorted(int(r[0]) for r in db.execute('SELECT key FROM current'))
+            # fixed sidecar is committed and prebuilt, larger sketches rebuilt per request.
+            # Warm snapshot read; excluded from per-recovery timing for all arms.
+            for _ in db.execute('SELECT key,body FROM current'): pass
+            self.ready.set()
+            while not self.stop.is_set():
+                try: sock,_=self.listener.accept()
+                except socket.timeout: continue
+                with sock:
+                    sock.settimeout(300); sock.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
+                    while True:
+                        try: req,_=receive(sock)
+                        except (EOFError,ConnectionResetError): break
+                        start=time.perf_counter()
+                        try:
+                            op=req['op']
+                            if req['blocked'] and op in ('fetch','full'): raise Refusal('authority payload reads blocked')
+                            if op=='meta':
+                                data={'epoch':ep,'cert':cert.hex(),'count':len(keys)}
+                                if req['fixed']: data['sketch']=b64(side)
+                            elif op=='sketch':
+                                m=req['cells']
+                                if m not in LADDER[1:]: raise ValueError('invalid size')
+                                data={'sketch':b64(WideIBLT.from_keys(keys,m).serialize())}
+                            elif op=='manifest': data=[str(k) for k in keys]
+                            elif op=='fetch':
+                                ids=req['ids']
+                                if len(ids)>len(keys): raise ValueError('too many ids')
+                                out={}
+                                # batch native ledger lookup; one frame, bounded SQL statements
+                                for i in range(0,len(ids),500):
+                                    part=ids[i:i+500]
+                                    for k,b in db.execute('SELECT key,body FROM ledger WHERE key IN ('+','.join('?' for _ in part)+')',part):
+                                        out[k]=b
+                                data=out
+                            elif op=='full':
+                                data=[list(r) for r in db.execute('SELECT slot,key,body FROM ledger ORDER BY seq')]
+                            else: raise ValueError('unknown operation')
+                            reply={'ok':True,'data':data}
+                        except Refusal as e: reply={'ok':False,'error':str(e)}
+                        reply['server_ms']=(time.perf_counter()-start)*1000
+                        # Actual elapsed delay; one additional configured RTT per RPC, not a WAN measurement.
+                        time.sleep(req['delay_ms']/1000) if req['delay_ms'] else None
+                        send(sock,reply)
+            db.close()
+        except Exception as e:
+            self.error=repr(e); self.ready.set()
+
+def fetch(ch,missing,batch):
+    out={}
+    for group in ([sorted(missing)] if batch else [[k] for k in sorted(missing)]):
+        if not group: continue
+        got={int(k):b for k,b in ch.call('fetch',ids=[str(k) for k in group]).items()}
+        if set(got)!=set(group): raise Refusal('incomplete payload response')
+        out.update(got)
+    return out
+
+def manifest(ch,base):
+    ids=set(map(int,ch.call('manifest')))
+    candidate={k:b for k,b in base.items() if k in ids}
+    candidate.update(fetch(ch,ids-candidate.keys(),True))
+    return candidate
+
+def full(ch):
+    latest={}
+    for slot,k,b in ch.call('full'):
+        if k is None: latest.pop(slot,None)
+        elif DurableStore.valid(int(k),b) and json.loads(b)['slot']==slot: latest[slot]=(int(k),b)
+        else: raise Refusal('invalid ledger body')
+    return dict(latest.values())
+
+def hybrid_next(n,gap,rtt,attempted):
+    """Preregistered rule, no ground-truth difference or workload label.
+    Count gap is a lower bound, not an estimate of same-cardinality replacement.
+    20 B per decimal ID + quotes/comma ~ conservative manifest size proxy.
+    Only retry once after a failed peel at <=20ms. Never buy a sketch larger than
+    the manifest proxy; choose smallest ladder tier >= 3*gap when possible."""
+    remaining=[m for m in LADDER if m not in attempted and (not attempted or m>attempted[-1])]
+    if attempted and (rtt>20 or len(attempted)>=2): return None
+    for m in remaining:
+        if (m==58 and gap<=32 or m>=3*gap) and (m==58 or (16+16*m)*4/3 < 20*n):
+            return m
+    return None
+
+def recover(ch,observed,method):
+    stats={'path':'','attempted_cells':[],'decode_failures':0,'fallback':False,'reason':''}
+    try:
+        sparse=method in ('fixed_native','fixed_batch','adaptive_iblt','adaptive_manifest')
+        meta=ch.call('meta',fixed=sparse); cert=meta['cert']
+        base={k:b for k,b in observed.items() if DurableStore.valid(k,b)}
+        # shared clean-cache short-circuit after protected metadata read
+        if valid_map(base,cert): stats['path']='already_exact'; return base,stats
+        if method=='manifest_batch':
+            candidate=manifest(ch,base); stats['path']='manifest'
+        elif method=='verified_full':
+            candidate=full(ch); stats['path']='full'
+        else:
+            candidate=None
+            gap=abs(meta['count']-len(base))
+            while True:
+                used=stats['attempted_cells']
+                if method=='adaptive_manifest': m=hybrid_next(meta['count'],gap,ch.rtt_ms,used)
+                elif method=='adaptive_iblt': m=LADDER[len(used)] if len(used)<len(LADDER) else None
+                else: m=58 if not used else None
+                if m is None: break
+                used.append(m)
+                sketch=meta['sketch'] if m==58 else ch.call('sketch',cells=m)['sketch']
+                dec=decode(sketch,base)
+                if not dec['success']:
+                    stats['decode_failures']+=1; continue
+                try:
+                    extra=set(dec['extra']); trial={k:b for k,b in base.items() if k not in extra}
+                    trial.update(fetch(ch,dec['missing'],method!='fixed_native'))
+                except Refusal: break
+                if valid_map(trial,cert):
+                    stats['path']='sparse'; return trial,stats
+                # decoded but invalid proposal: do not publish or continue fetching guessed IDs
+                stats['decode_failures']+=1; break
+            stats['fallback']=True
+            if method=='adaptive_manifest':
+                stats['path']='manifest_fallback'; candidate=manifest(ch,base)
+            else:
+                stats['path']='full_fallback'; candidate=full(ch)
+        if not valid_map(candidate,cert): raise Refusal('release gate rejected candidate')
+        return candidate,stats
+    except Refusal as e:
+        stats['reason']=str(e); return None,stats

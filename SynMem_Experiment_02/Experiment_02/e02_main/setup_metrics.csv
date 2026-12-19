@@ -1,0 +1,11 @@
+records,payload_bytes,target_body_bytes,mean_body_bytes,setup_ms,db_bytes,page_size,page_count,journal_mode,synchronous,cache_size,manifest_index_added,manifest_query_plan
+160,1024,171570,1072.3125,43.5199,663552,4096,162,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+1000,256,304890,304.89,59.1389,1081344,4096,264,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+1000,1024,1072890,1072.89,98.4495,3903488,4096,953,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+1000,4096,4144890,4144.89,255.0279,13459456,4096,3286,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+1000,16384,16432890,16432.89,2624.5729,50327552,4096,12287,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+10000,256,3058890,305.889,805.1928,10805248,4096,2638,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+10000,1024,10738890,1073.889,1145.3008,38719488,4096,9453,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+10000,4096,41458890,4145.889,2518.9877,134279168,4096,32783,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+10000,16384,164338890,16433.889,6788.8662,503029760,4096,122810,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+100000,1024,107488890,1074.8889,9585.9175,387260416,4096,94546,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"

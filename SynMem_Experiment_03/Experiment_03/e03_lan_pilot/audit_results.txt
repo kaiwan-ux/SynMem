@@ -1,0 +1,8 @@
+e03_lan_pilot 36 exact trials, 30 paired summaries, fallback by difference {64: 2}
+verified_full_native SynMem faster 1 lower traffic 2 out of 6
+verified_index_native SynMem faster 3 lower traffic 4 out of 6
+manifest_seq SynMem faster 5 lower traffic 4 out of 6
+manifest_batch SynMem faster 2 lower traffic 4 out of 6
+inventory_batch SynMem faster 2 lower traffic 4 out of 6
+unshaped median of ping medians and median bulk ms 17.902 124.914
+rtt20_10m median of ping medians and median bulk ms 65.547 960.051

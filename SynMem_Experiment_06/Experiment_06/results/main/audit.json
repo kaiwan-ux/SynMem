@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "cases": 220,
+  "rows": 1320,
+  "outcomes": {
+    "exact": 1180,
+    "refused": 140
+  },
+  "execution_error_events": 0,
+  "scope": "deterministic input and row/provenance checks; not independent replay of socket timing or returned bodies"
+}

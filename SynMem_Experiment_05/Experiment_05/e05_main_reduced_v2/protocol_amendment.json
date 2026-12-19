@@ -1,0 +1,12 @@
+{
+  "reason": "Provider HTTP 429 request too large, output tokens per minute cap 1000, requested 1024.",
+  "before_unique_responses": 224,
+  "remaining_qwen_requests": 7,
+  "remaining_gpt_oss_requests": 9,
+  "original_qwen_completion_cap": 1024,
+  "remaining_qwen_completion_cap": 1000,
+  "gpt_oss_completion_cap": 1024,
+  "scope": "Prospective amendment after 224 responses. Only Qwen ceiling changes on remaining requests. Frozen task, prompt, model, reasoning, temperature, scoring and request identities remain the same. Provider actual cap recorded in each subsequent response. Earlier Qwen responses retained; one prior length-truncated response remains a failure. The heterogeneous output budget must be reported.",
+  "diagnostic": "provider_rate_diagnostics.jsonl",
+  "implementation": "resume_diagnostics.py"
+}

@@ -1,0 +1,72 @@
+{
+  "experiment": "E06",
+  "config": {
+    "seeds": [
+      7101,
+      7102,
+      7103
+    ],
+    "workloads": [
+      {
+        "records": [
+          100000
+        ],
+        "payload_bytes": [
+          256
+        ],
+        "differences": [
+          8,
+          128,
+          512
+        ],
+        "rtt_ms": [
+          0,
+          80
+        ],
+        "faults": [
+          "delete"
+        ],
+        "blocked": [
+          false
+        ]
+      }
+    ]
+  },
+  "methods": [
+    "fixed_native",
+    "fixed_batch",
+    "adaptive_iblt",
+    "manifest_batch",
+    "verified_full",
+    "adaptive_manifest"
+  ],
+  "ladder": [
+    58,
+    232,
+    928,
+    3712
+  ],
+  "source_sha256": {
+    "synmem_experiments/v2/engine.py": "d7568caccae1731bdbfcd2395f79874c95a6b64cf09374b215580277a8fbb423",
+    "synmem_experiments/prototype.py": "c34bcf2a52d80c59049bdf11f4454fb01e25b4c27a11b31b61daef4ee7c872ff",
+    "synmem_paper/evidence/implementation/syndrome.py": "7ef661ab5d6eaa5de735b8ba0841c240e7a2b16257408af7371ac8162de39e08"
+  },
+  "harness_sha256": {
+    "core.py": "fbe71d9e169467c2fc14a0ced66f7ff619b2db563b6d444d415848111f29b3b1",
+    "run.py": "5fbd0de53659c6ebf4e556d772db06c63ed53b34eab3bc3de53ef48485ff4a88",
+    "analyze.py": "45796e94842896e3dde92fa17f20d4aa172f7e35183a8e50ffceca21c4c15d0c",
+    "audit.py": "57c12c5538f19d8bbdb4e51e0ba9f443284ff0f7350d6c3d4ebb51aedae9676f"
+  },
+  "planned_cases": 18,
+  "planned_rows": 108,
+  "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+  "machine": "AMD64",
+  "logical_cpus": 4,
+  "sqlite": "3.45.3",
+  "status": "COMPLETE",
+  "scope": "loopback TCP, stable one-version authority, warm SQLite, application-added delay",
+  "hardware_note": "Intel i7-7600U, 16 GiB RAM, Windows 10, NTFS SSD, Balanced power",
+  "completed_rows": 108
+}

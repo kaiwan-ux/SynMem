@@ -1,0 +1,4 @@
+seed,writer0,writer1,final_epoch,oracle_exact,recovery_exact,pass_check,detail
+0,committed,stale_refused,2,True,True,True,"[{""status"": ""committed"", ""ms"": 11.360899999999674}, {""status"": ""stale_refused"", ""ms"": 14.730900000131442}]"
+1,stale_refused,committed,2,True,True,True,"[{""status"": ""stale_refused"", ""ms"": 16.006500000003143}, {""status"": ""committed"", ""ms"": 11.798100000078193}]"
+2,stale_refused,committed,2,True,True,True,"[{""status"": ""stale_refused"", ""ms"": 16.20550000006915}, {""status"": ""committed"", ""ms"": 12.401299999964976}]"

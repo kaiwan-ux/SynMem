@@ -1,0 +1,1 @@
+{"slots":160,"seeds":30,"faults":["clean","delete","body","extra","stale","mixed"],"counts":[1,2,4,8,16,32,64,128],"availability":[true,false],"trajectory_seeds":10,"cycles":200,"normal_count":4,"burst_count":64}

@@ -1,0 +1,13 @@
+{
+  "base_url": "https://api.groq.com/openai/v1",
+  "api_key_env": "GROQ_API_KEY",
+  "models": [
+    {"id":"openai/gpt-oss-120b","extra":{"reasoning_effort":"low"}},
+    {"id":"llama-3.3-70b-versatile","extra":{}}
+  ],
+  "temperature": 0,
+  "max_completion_tokens": 1024,
+  "min_interval_seconds": 2.1,
+  "timeout_seconds": 120,
+  "max_retries": 5
+}

@@ -1,0 +1,5 @@
+records,payload_bytes,target_body_bytes,mean_body_bytes,setup_ms,db_bytes,page_size,page_count,journal_mode,synchronous,cache_size,manifest_index_added,manifest_query_plan
+160,256,48690,304.3125,19.5413,212992,4096,52,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+160,1024,171570,1072.3125,25.7922,663552,4096,162,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+160,4096,663090,4144.3125,46.8913,2187264,4096,534,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"
+1000,1024,1072890,1072.89,124.0371,3903488,4096,953,delete,2,-2000,True,"[[3, 0, 0, ""SEARCH current USING INDEX e02_current_key_lookup (key=?)""]]"

@@ -1,0 +1,1 @@
+{"records":[160,1000,10000],"payload_bytes":1024,"differences":[8,128],"repeats":3,"schedules":["quiescent","before_meta","after_meta","before_payload","after_candidate","uncommitted_then_commit","rollback_after_meta"],"writer_conflict_repeats":30}

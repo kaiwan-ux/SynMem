@@ -1,0 +1,4 @@
+{"seeds":[9901],"workloads":[
+{"records":[160],"payload_bytes":[64],"differences":[0,8,128],"rtt_ms":[0],"faults":["delete"],"blocked":[false]},
+{"records":[160],"payload_bytes":[64],"differences":[8],"rtt_ms":[0],"faults":["delete","extra","body","stale"],"blocked":[true]}
+]}

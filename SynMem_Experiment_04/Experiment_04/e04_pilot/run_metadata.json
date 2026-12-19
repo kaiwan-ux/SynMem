@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "config": {
+    "records": [
+      160
+    ],
+    "payload_bytes": 256,
+    "differences": [
+      8,
+      128
+    ],
+    "repeats": 1,
+    "schedules": [
+      "quiescent",
+      "before_meta",
+      "after_meta",
+      "before_payload",
+      "after_candidate",
+      "uncommitted_then_commit",
+      "rollback_after_meta"
+    ],
+    "writer_conflict_repeats": 3
+  },
+  "source_sha256": {
+    "synmem_experiments/v2/engine.py": "d7568caccae1731bdbfcd2395f79874c95a6b64cf09374b215580277a8fbb423",
+    "synmem_experiments/prototype.py": "c34bcf2a52d80c59049bdf11f4454fb01e25b4c27a11b31b61daef4ee7c872ff",
+    "synmem_paper/evidence/implementation/syndrome.py": "7ef661ab5d6eaa5de735b8ba0841c240e7a2b16257408af7371ac8162de39e08"
+  },
+  "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "sqlite": "3.45.3",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+    "logical_cpus": 4,
+    "ram_bytes": 17015975936
+  },
+  "machine": "AMD64",
+  "harness_sha256": {
+    "run.py": "67e6058723fbabf087f8d172cc5743742c9a166cf1ae7cee834cb6de3c8f6cfe",
+    "workload.py": "a1c1c259fbc41edf3873737341348690656c8d1e64f0a39f39939c29a7ac43d5"
+  },
+  "planned_rows": 126,
+  "planned_conflicts": 3,
+  "scope": "Single trusted writer overlaps reader; separate optional two-writer admission lock extension; local SQLite WAL, deterministic synthetic workloads.",
+  "timing": "Wall time includes deterministic writer synchronization, retries and per-attempt evaluator comparison/instrumentation; excludes base setup and final durable oracle checks; not free-running throughput.",
+  "completed_rows": 126,
+  "completed_conflicts": 3
+}

@@ -1,0 +1,8 @@
+arm,n,exact,fallback,median_payload_bytes
+clean,40,40,0,
+lossy,40,0,0,
+raw,40,40,0,4371.5
+synmem,40,40,0,4371.5
+full,40,40,40,15433.5
+indexed,40,40,0,15352.5
+no_memory,40,0,0,

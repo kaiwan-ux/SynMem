@@ -1,0 +1,23 @@
+{
+  "base_url": "https://api.groq.com/openai/v1",
+  "api_key_env": "GROQ_API_KEY",
+  "models": [
+    {
+      "id": "openai/gpt-oss-120b",
+      "extra": {
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "id": "qwen/qwen3.8-27b",
+      "extra": {
+        "reasoning_effort": "low"
+      }
+    }
+  ],
+  "temperature": 0,
+  "max_completion_tokens": 1024,
+  "min_interval_seconds": 2.1,
+  "timeout_seconds": 120,
+  "max_retries": 5
+}

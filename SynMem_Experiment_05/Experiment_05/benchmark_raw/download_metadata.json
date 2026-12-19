@@ -1,0 +1,12 @@
+{
+  "qa_dataset.jsonl": {
+    "url": "https://raw.githubusercontent.com/Cantaloupe-M/Mem2ActBench/main/Mem2ACTBench_small/qa_dataset.jsonl",
+    "sha256": "c5e3f47799d850b607d0ff56829335f843e208ad4d3b1eae89a814eae1974b09",
+    "rows": 400
+  },
+  "Mem2ACT_conversation.jsonl": {
+    "url": "https://raw.githubusercontent.com/Cantaloupe-M/Mem2ActBench/main/Mem2ACTBench_small/Mem2ACT_conversation.jsonl",
+    "sha256": "c935adfbe0e1743b8eb373eba31611b97cf396ee09516f68f6621e49365cbcaf",
+    "rows": 429
+  }
+}

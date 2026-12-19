@@ -1,0 +1,1 @@
+{"records": 100000, "payload_bytes": 1024, "epoch": 1, "certificate_hex": "bfa1bb6d6ebf16244c35697d7b385f4bde6d7ebd432254d7b8d696da6e7d28e9", "target_body_bytes": 107488890, "setup_ms": 13561.45749999996, "manifest_index_added": true, "manifest_query_plan": [[3, 0, 0, "SEARCH current USING INDEX e03_current_key_lookup (key=?)"]]}
