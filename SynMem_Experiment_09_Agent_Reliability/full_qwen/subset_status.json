@@ -1,0 +1,35 @@
+{
+  "status": "SUBSET_COMPLETE",
+  "audit": "PASS",
+  "completed_trials": 240,
+  "original_matrix_trials": 480,
+  "scenario_ids": [
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11"
+  ],
+  "ceilings": {
+    "1024": {
+      "trials": 142,
+      "model_responses": 121,
+      "max_observed_completion_tokens": 83,
+      "truncations": 0
+    },
+    "1000": {
+      "trials": 98,
+      "model_responses": 83,
+      "max_observed_completion_tokens": 55,
+      "truncations": 0
+    }
+  },
+  "runner_status_note": "The original full runner records INCOMPLETE because the approved subset stopped at the 240-trial boundary."
+}

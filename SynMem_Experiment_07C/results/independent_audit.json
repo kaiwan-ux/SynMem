@@ -1,0 +1,35 @@
+{
+  "audit": "PASS",
+  "scope": "E07C final developmental pilot; prospective new cases, not SOTA confirmation",
+  "rows": 1008,
+  "cases": 112,
+  "primary": 96,
+  "outcomes": {
+    "exact": 972,
+    "refused": 36
+  },
+  "matched_pair_rows_verified": 6912,
+  "stratum_rows_verified": 432,
+  "deferred_controller_traces_verified": 336,
+  "primary_trace_csv_rows_verified": 288,
+  "wrong_releases": 0,
+  "budget_violations": 0,
+  "feasibility_criteria": {
+    "latency": false,
+    "bytes": false,
+    "joint": false,
+    "regressions": false
+  },
+  "union_regressions_over_10pct": 25,
+  "feasibility_screen": false,
+  "specialized_criteria": {
+    "stale_mixed_latency": false,
+    "stale_mixed_bytes": false,
+    "stale_mixed_joint": false,
+    "stale_mixed_regressions": false,
+    "deletion_latency": true,
+    "deletion_bytes": true,
+    "deletion_regressions": true
+  },
+  "specialized_screen": false
+}

@@ -1,0 +1,1 @@
+{"records":[4096,32768],"payload_bytes":256,"seeds":[41017,51719,63247,74101,85331],"rtt_ms":[0,50],"differences":[8,96,768],"faults":["delete","stale","mixed","burst","stride"],"controls":[["delete",0,false],["body",8,false],["delete",8,true],["extra",8,true],["duplicate",1,false]],"mbps":100}

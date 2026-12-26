@@ -182,6 +182,63 @@ python analyze.py repro_large
 
 The README's 7, 16, 220 and 18 matched-case counts correspond to 42, 96, 1,320 and 108 method executions. Keep large's 256-byte values separate from the 1,024-byte main. Use a trusted localhost and local disk. The runner supports --resume with the exact same configuration and environment identity; preserve execution-error logs. The supplied pack_results.py creates the experiment archive after audits. This publication instead includes its raw files directly, with a repository-level checksum inventory.
 
+## E07A–E07C — native Rateless IBLT studies
+
+Run from `SynMem_Experiment_07_Official`, `SynMem_Experiment_07B` or `SynMem_Experiment_07C`. Use Python 3.12 and Go 1.21 or later. The archive used Go 1.27.1. The first dependency download may require internet access. Each folder includes its frozen protocol, licensed upstream source, bridge and original build records.
+
+```bash
+# E07A
+python pipeline.py
+# E07B and E07C
+python pipeline.py --smoke
+python pipeline.py
+```
+
+E07A is the official implementation pilot. E07B and E07C report development feasibility screens. Their smoke records are separate from the completed comparisons.
+
+## E08 and E09 Slot Recovery — strong native baselines
+
+Run in `SynMem_Experiment_08` or `SynMem_Experiment_09_Slot_Recovery`. Install Python 3.12, Go 1.21 or later, CMake 3.25 or later, and a C++ toolchain. The recorded Windows build used CMake 3.31.10, Ninja 1.13.2 and MSYS2 UCRT64 GCC 15.2. For that toolchain, put its binaries on PATH and make its runtime DLLs available to Python. E08's `supplement/sitecustomize.py` records the original loader setup.
+
+In E08, pin the upstream Minisketch checkout before running the pipeline. The frozen builder expects a clean Git checkout with the official origin.
+
+```bash
+git clone https://github.com/bitcoin-core/minisketch.git native_minisketch
+git -C native_minisketch checkout d44dca4e3f64a8db6335e444fdbb6da2d15a028b
+```
+
+E09 Slot Recovery uses its root-level, checksum-verified `minisketch_source.zip`. Both native pipelines validate source hashes, run the upstream tests, and use actual local TCP with emulated RTT and link rate.
+
+```bash
+python pipeline.py --smoke
+python pipeline.py
+```
+
+The full E08 grid contains 1,326 recovery executions plus ablation and durable writes. E09 Slot Recovery contains 3,850 recovery executions. Expect substantially longer runs than their smoke tests. The original evidence and diagnostics are under each `results/` and `smoke/` directory.
+
+## E09 Agent Reliability — replay and fresh runs
+
+The directory is `SynMem_Experiment_09_Agent_Reliability`. The archived models are separate in `full_gptoss/` and `full_qwen/`. The comparison script checks paired prompts, retrieval and map hashes, and regenerates the comparison tables in `model_comparison/`. Run it on a scratch copy to preserve the archived narrative.
+
+```bash
+python -X utf8 model_comparison/compare_models.py --partial
+```
+
+The `--partial` argument permits the recorded Qwen subset. `full_qwen/subset_status.json` records its completed 240-trial boundary. The underlying 480-row runner retains an incomplete status outside that boundary. The paired report retains all outcome categories and documents the mixed Qwen completion ceilings.
+
+Fresh offline checks require Python with SQLite FTS5, Go, writable temporary storage and local TCP:
+
+```bash
+python -X utf8 -m unittest -v test_agent
+python -X utf8 run.py --mode local-smoke --out repro_local
+python -X utf8 analyze.py --out repro_local
+python -X utf8 prepare.py
+python -X utf8 run.py --mode native-smoke --out repro_native
+python -X utf8 analyze.py --out repro_native
+```
+
+A fresh full GPT-OSS run requires an authorized Groq credential in `SYNMEM_API_KEY` and about 408 requests. Run `python -X utf8 run.py --mode full --model openai/gpt-oss-120b --out repro_gptoss` and append `--resume` after a provider interruption. The archived transport scripts record the descriptive User-Agent and quota pacing outside the trial timers. Qwen's recorded subset was an amendment to an existing checkpoint. Its subset plan, per-response ceiling tags and dedicated transport script preserve that change. A fresh uniform-cap run would be a separate replication. The model provider receives synthetic prompts, and the agent's only tool side effect is an insert into its fictional local SQLite database.
+
 ## Analysis interpretation
 
 Report actual denominators, failures/refusals and exception logs for each workload. Use matched cost ratios within fixed strata. Distinguish logical SQL bytes from application-framed TCP bytes, added RTT from two-host LAN, consistency from freshness, and state restoration from tool-call correctness. E05's source-cluster bootstrap intervals are descriptive; reused prompts are shared responses. Timing, API response content and provider limits may differ on a repeat. Historical results should never be replaced with fresh measurements.

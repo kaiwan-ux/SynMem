@@ -1,0 +1,605 @@
+
+> ('-m', 'unittest', 'discover', '-s', 'tests', '-v')
+test_ambiguous (test_slot.Tests.test_ambiguous) ... ok
+test_cases (test_slot.Tests.test_cases) ... ok
+test_math (test_slot.Tests.test_math) ... ok
+test_repair (test_slot.Tests.test_repair) ... ok
+test_wire (test_slot.Tests.test_wire) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.147s
+
+OK
+
+> ('prepare.py',)
+go mod download
+
+go mod verify
+all modules verified
+
+go test ./...
+ok  	github.com/yangl1996/riblt	(cached)
+ok  	github.com/yangl1996/riblt/cmd/synmembridge	(cached)
+
+go build -trimpath -o F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\bin\synmembridge.exe ./cmd/synmembridge
+
+go version -m F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\bin\synmembridge.exe
+F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\bin\synmembridge.exe: go1.27.1
+	path	github.com/yangl1996/riblt/cmd/synmembridge
+	mod	github.com/yangl1996/riblt	(devel)	
+	dep	github.com/dchest/siphash	v1.2.3	h1:QXwFc8cFOR2dSa/gE6o/HokBMWtLUaNDVd+22aKHeEA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,gotestjsonbuildtext=1,httpcookiemaxnum=0,httplaxcontentlength=1,httpmuxgo121=1,httpservecontentkeepheaders=1,multipathtcp=0,randseednop=0,rsa1024min=0,tlsmlkem=0,tlssecpmlkem=0,tlssha1=1,tracebacklabels=0,updatemaxprocs=0,urlmaxqueryparams=0,urlstrictcolons=0,winreadlinkvolume=0,winsymlink=0,x509negativeserial=1,x509rsacrt=0,x509sha256skid=0,x509sslcertoverrideplatform=0,x509usepolicies=0
+	build	CGO_ENABLED=1
+	build	GOARCH=amd64
+	build	GOOS=windows
+	build	GOAMD64=v1
+
+Official upstream tests and bridge conformance: PASS
+
+> ('prepare_minisketch.py',)
++ cmake -S F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\native_minisketch -B F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\mini_build -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release
+
+Configure summary
+=================
+Library type .......................... Shared
+Build options:
+  field sizes  ........................ All
+  clmul fields ........................ Enabled
+  clz implementation .................. Compiler builtin
+Optional binaries:
+  benchmark ........................... OFF
+  tests ............................... ON
+
+Cross compiling ....................... FALSE
+C++ compiler .......................... GNU 15.2.0, C:/msys64/ucrt64/bin/g++.exe
+CMAKE_BUILD_TYPE ...................... Release
+CXXFLAGS .............................. -O3 -DNDEBUG -std=c++11 -fvisibility=hidden -Wall -Wundef
+
+NOTE: The summary above may not exactly match the final applied build flags
+      if any additional CMAKE_* or environment variables have been modified.
+      To see the exact flags applied, build with the --verbose option.
+
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/mini_build
+
++ cmake --build F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\mini_build --config Release --parallel 2
+[1/40] Building CXX object src/CMakeFiles/minisketch.dir/minisketch.cpp.obj
+[2/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_1byte.cpp.obj
+[3/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_2bytes.cpp.obj
+[4/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_3bytes.cpp.obj
+[5/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_4bytes.cpp.obj
+[6/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_5bytes.cpp.obj
+[7/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_6bytes.cpp.obj
+[8/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_7bytes.cpp.obj
+[9/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_8bytes.cpp.obj
+[10/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_1byte.cpp.obj
+[11/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_2bytes.cpp.obj
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_2bytes.cpp:12:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr8(I) [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = short unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = short unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:114:71: warning: 'this' pointer is null [-Wnonnull]
+  114 |     static inline constexpr I Sqr8(I a) { return SQR8->template Map<O>(a); }
+      |                                                  ~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:14:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<short unsigned int, 11>; int P = 0; I = short unsigned int; int N = 6; int ...X = {5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr16(I) [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = short unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = short unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:115:73: warning: 'this' pointer is null [-Wnonnull]
+  115 |     static inline constexpr I Sqr16(I a) { return SQR16->template Map<O>(a); }
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<short unsigned int, 11>; int P = 0; I = short unsigned int; int N = 6; int ...X = {5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+[12/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_3bytes.cpp.obj
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_3bytes.cpp:12:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr16(I) [with I = unsigned int; int B = 23; I MOD = 33; I (* MUL)(I, I) = {anonymous}::MulTrinomial<unsigned int, 23, 5>; F = RecLinTrans<unsigned int, 6, 6, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_23); const F* SQR2 = (& {anonymous}::SQR2_TABLE_23); const F* SQR4 = (& {anonymous}::SQR4_TABLE_23); const F* SQR8 = (& {anonymous}::SQR8_TABLE_23); const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_23); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = unsigned int; int B = 23; I MOD = 33; I (* MUL)(I, I) = {anonymous}::MulTrinomial<unsigned int, 23, 5>; F = RecLinTrans<unsigned int, 6, 6, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_23); const F* SQR2 = (& {anonymous}::SQR2_TABLE_23); const F* SQR4 = (& {anonymous}::SQR4_TABLE_23); const F* SQR8 = (& {anonymous}::SQR8_TABLE_23); const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_23); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<unsigned int, 23, 33, {anonymous}::MulTrinomial<unsigned int, 23, 5>, RecLinTrans<unsigned int, 6, 6, 6, 5>, (& {anonymous}::SQR_TABLE_23), (& {anonymous}::SQR2_TABLE_23), (& {anonymous}::SQR4_TABLE_23), (& {anonymous}::SQR8_TABLE_23), 0, (& {anonymous}::QRT_TABLE_23), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<unsigned int, 23, 33, {anonymous}::MulTrinomial<unsigned int, 23, 5>, RecLinTrans<unsigned int, 6, 6, 6, 5>, (& {anonymous}::SQR_TABLE_23), (& {anonymous}::SQR2_TABLE_23), (& {anonymous}::SQR4_TABLE_23), (& {anonymous}::SQR8_TABLE_23), 0, (& {anonymous}::QRT_TABLE_23), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:115:73: warning: 'this' pointer is null [-Wnonnull]
+  115 |     static inline constexpr I Sqr16(I a) { return SQR16->template Map<O>(a); }
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:14:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<unsigned int, 23>; int P = 0; I = unsigned int; int N = 6; int ...X = {6, 6, 5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+[13/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_4bytes.cpp.obj
+[14/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_5bytes.cpp.obj
+[15/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_6bytes.cpp.obj
+[16/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_7bytes.cpp.obj
+[17/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/minisketch.cpp.obj
+[18/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_8bytes.cpp.obj
+[19/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_1byte.cpp.obj
+[20/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_2bytes.cpp.obj
+[21/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_3bytes.cpp.obj
+[22/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_4bytes.cpp.obj
+[23/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_5bytes.cpp.obj
+[24/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_6bytes.cpp.obj
+[25/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_7bytes.cpp.obj
+[26/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_1byte.cpp.obj
+[27/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_8bytes.cpp.obj
+[28/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_2bytes.cpp.obj
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_2bytes.cpp:12:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr8(I) [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = short unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = short unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:114:71: warning: 'this' pointer is null [-Wnonnull]
+  114 |     static inline constexpr I Sqr8(I a) { return SQR8->template Map<O>(a); }
+      |                                                  ~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:14:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<short unsigned int, 11>; int P = 0; I = short unsigned int; int N = 6; int ...X = {5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr16(I) [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = short unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = short unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:115:73: warning: 'this' pointer is null [-Wnonnull]
+  115 |     static inline constexpr I Sqr16(I a) { return SQR16->template Map<O>(a); }
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<short unsigned int, 11>; int P = 0; I = short unsigned int; int N = 6; int ...X = {5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+[29/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_3bytes.cpp.obj
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_3bytes.cpp:12:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr16(I) [with I = unsigned int; int B = 23; I MOD = 33; I (* MUL)(I, I) = {anonymous}::MulTrinomial<unsigned int, 23, 5>; F = RecLinTrans<unsigned int, 6, 6, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_23); const F* SQR2 = (& {anonymous}::SQR2_TABLE_23); const F* SQR4 = (& {anonymous}::SQR4_TABLE_23); const F* SQR8 = (& {anonymous}::SQR8_TABLE_23); const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_23); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = unsigned int; int B = 23; I MOD = 33; I (* MUL)(I, I) = {anonymous}::MulTrinomial<unsigned int, 23, 5>; F = RecLinTrans<unsigned int, 6, 6, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_23); const F* SQR2 = (& {anonymous}::SQR2_TABLE_23); const F* SQR4 = (& {anonymous}::SQR4_TABLE_23); const F* SQR8 = (& {anonymous}::SQR8_TABLE_23); const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_23); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<unsigned int, 23, 33, {anonymous}::MulTrinomial<unsigned int, 23, 5>, RecLinTrans<unsigned int, 6, 6, 6, 5>, (& {anonymous}::SQR_TABLE_23), (& {anonymous}::SQR2_TABLE_23), (& {anonymous}::SQR4_TABLE_23), (& {anonymous}::SQR8_TABLE_23), 0, (& {anonymous}::QRT_TABLE_23), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<unsigned int, 23, 33, {anonymous}::MulTrinomial<unsigned int, 23, 5>, RecLinTrans<unsigned int, 6, 6, 6, 5>, (& {anonymous}::SQR_TABLE_23), (& {anonymous}::SQR2_TABLE_23), (& {anonymous}::SQR4_TABLE_23), (& {anonymous}::SQR8_TABLE_23), 0, (& {anonymous}::QRT_TABLE_23), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:115:73: warning: 'this' pointer is null [-Wnonnull]
+  115 |     static inline constexpr I Sqr16(I a) { return SQR16->template Map<O>(a); }
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:14:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<unsigned int, 23>; int P = 0; I = unsigned int; int N = 6; int ...X = {6, 6, 5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+[30/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_4bytes.cpp.obj
+[31/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_5bytes.cpp.obj
+[32/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_6bytes.cpp.obj
+[33/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_7bytes.cpp.obj
+[34/40] Linking CXX shared library bin\libminisketch.dll
+[35/40] Building CXX object src/CMakeFiles/test-noverify.dir/test.cpp.obj
+[36/40] Building CXX object src/CMakeFiles/test-verify.dir/test.cpp.obj
+[37/40] Linking CXX executable bin\test-noverify.exe
+[38/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_8bytes.cpp.obj
+[39/40] Linking CXX shared library bin\libminisketch_verify.dll
+[40/40] Linking CXX executable bin\test-verify.exe
+
++ ctest --test-dir F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\mini_build -C Release --output-on-failure --no-tests=error
+Internal ctest changing into directory: F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/mini_build
+Test project F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/mini_build
+    Start 1: minisketch_test_noverify
+1/2 Test #1: minisketch_test_noverify .........   Passed   20.91 sec
+    Start 2: minisketch_test_verify
+2/2 Test #2: minisketch_test_verify ...........   Passed   17.73 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  38.66 sec
+
++ cmake --version
+cmake version 3.31.10
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+Native minisketch ready: F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\mini_build\bin\libminisketch.dll
+
+> ('study.py', '--out', 'F:\\continummm\\SynMem-Experiment-09-Slot-Recovery\\SynMem_09\\results\\e09_20261225_204322_500300')
+11/3850 N=4096 delete d=8 RTT=0 100 Mbps
+22/3850 N=4096 delete d=8 RTT=0 100 Mbps
+33/3850 N=4096 delete d=8 RTT=0 100 Mbps
+44/3850 N=4096 delete d=8 RTT=0 100 Mbps
+55/3850 N=4096 delete d=8 RTT=0 100 Mbps
+66/3850 N=4096 delete d=8 RTT=50 100 Mbps
+77/3850 N=4096 delete d=8 RTT=50 100 Mbps
+88/3850 N=4096 delete d=8 RTT=50 100 Mbps
+99/3850 N=4096 delete d=8 RTT=50 100 Mbps
+110/3850 N=4096 delete d=8 RTT=50 100 Mbps
+121/3850 N=4096 delete d=96 RTT=0 100 Mbps
+132/3850 N=4096 delete d=96 RTT=0 100 Mbps
+143/3850 N=4096 delete d=96 RTT=0 100 Mbps
+154/3850 N=4096 delete d=96 RTT=0 100 Mbps
+165/3850 N=4096 delete d=96 RTT=0 100 Mbps
+176/3850 N=4096 delete d=96 RTT=50 100 Mbps
+187/3850 N=4096 delete d=96 RTT=50 100 Mbps
+198/3850 N=4096 delete d=96 RTT=50 100 Mbps
+209/3850 N=4096 delete d=96 RTT=50 100 Mbps
+220/3850 N=4096 delete d=96 RTT=50 100 Mbps
+231/3850 N=4096 delete d=768 RTT=0 100 Mbps
+242/3850 N=4096 delete d=768 RTT=0 100 Mbps
+253/3850 N=4096 delete d=768 RTT=0 100 Mbps
+264/3850 N=4096 delete d=768 RTT=0 100 Mbps
+275/3850 N=4096 delete d=768 RTT=0 100 Mbps
+286/3850 N=4096 delete d=768 RTT=50 100 Mbps
+297/3850 N=4096 delete d=768 RTT=50 100 Mbps
+308/3850 N=4096 delete d=768 RTT=50 100 Mbps
+319/3850 N=4096 delete d=768 RTT=50 100 Mbps
+330/3850 N=4096 delete d=768 RTT=50 100 Mbps
+341/3850 N=4096 stale d=8 RTT=0 100 Mbps
+352/3850 N=4096 stale d=8 RTT=0 100 Mbps
+363/3850 N=4096 stale d=8 RTT=0 100 Mbps
+374/3850 N=4096 stale d=8 RTT=0 100 Mbps
+385/3850 N=4096 stale d=8 RTT=0 100 Mbps
+396/3850 N=4096 stale d=8 RTT=50 100 Mbps
+407/3850 N=4096 stale d=8 RTT=50 100 Mbps
+418/3850 N=4096 stale d=8 RTT=50 100 Mbps
+429/3850 N=4096 stale d=8 RTT=50 100 Mbps
+440/3850 N=4096 stale d=8 RTT=50 100 Mbps
+451/3850 N=4096 stale d=96 RTT=0 100 Mbps
+462/3850 N=4096 stale d=96 RTT=0 100 Mbps
+473/3850 N=4096 stale d=96 RTT=0 100 Mbps
+484/3850 N=4096 stale d=96 RTT=0 100 Mbps
+495/3850 N=4096 stale d=96 RTT=0 100 Mbps
+506/3850 N=4096 stale d=96 RTT=50 100 Mbps
+517/3850 N=4096 stale d=96 RTT=50 100 Mbps
+528/3850 N=4096 stale d=96 RTT=50 100 Mbps
+539/3850 N=4096 stale d=96 RTT=50 100 Mbps
+550/3850 N=4096 stale d=96 RTT=50 100 Mbps
+561/3850 N=4096 stale d=768 RTT=0 100 Mbps
+572/3850 N=4096 stale d=768 RTT=0 100 Mbps
+583/3850 N=4096 stale d=768 RTT=0 100 Mbps
+594/3850 N=4096 stale d=768 RTT=0 100 Mbps
+605/3850 N=4096 stale d=768 RTT=0 100 Mbps
+616/3850 N=4096 stale d=768 RTT=50 100 Mbps
+627/3850 N=4096 stale d=768 RTT=50 100 Mbps
+638/3850 N=4096 stale d=768 RTT=50 100 Mbps
+649/3850 N=4096 stale d=768 RTT=50 100 Mbps
+660/3850 N=4096 stale d=768 RTT=50 100 Mbps
+671/3850 N=4096 mixed d=8 RTT=0 100 Mbps
+682/3850 N=4096 mixed d=8 RTT=0 100 Mbps
+693/3850 N=4096 mixed d=8 RTT=0 100 Mbps
+704/3850 N=4096 mixed d=8 RTT=0 100 Mbps
+715/3850 N=4096 mixed d=8 RTT=0 100 Mbps
+726/3850 N=4096 mixed d=8 RTT=50 100 Mbps
+737/3850 N=4096 mixed d=8 RTT=50 100 Mbps
+748/3850 N=4096 mixed d=8 RTT=50 100 Mbps
+759/3850 N=4096 mixed d=8 RTT=50 100 Mbps
+770/3850 N=4096 mixed d=8 RTT=50 100 Mbps
+781/3850 N=4096 mixed d=96 RTT=0 100 Mbps
+792/3850 N=4096 mixed d=96 RTT=0 100 Mbps
+803/3850 N=4096 mixed d=96 RTT=0 100 Mbps
+814/3850 N=4096 mixed d=96 RTT=0 100 Mbps
+825/3850 N=4096 mixed d=96 RTT=0 100 Mbps
+836/3850 N=4096 mixed d=96 RTT=50 100 Mbps
+847/3850 N=4096 mixed d=96 RTT=50 100 Mbps
+858/3850 N=4096 mixed d=96 RTT=50 100 Mbps
+869/3850 N=4096 mixed d=96 RTT=50 100 Mbps
+880/3850 N=4096 mixed d=96 RTT=50 100 Mbps
+891/3850 N=4096 mixed d=768 RTT=0 100 Mbps
+902/3850 N=4096 mixed d=768 RTT=0 100 Mbps
+913/3850 N=4096 mixed d=768 RTT=0 100 Mbps
+924/3850 N=4096 mixed d=768 RTT=0 100 Mbps
+935/3850 N=4096 mixed d=768 RTT=0 100 Mbps
+946/3850 N=4096 mixed d=768 RTT=50 100 Mbps
+957/3850 N=4096 mixed d=768 RTT=50 100 Mbps
+968/3850 N=4096 mixed d=768 RTT=50 100 Mbps
+979/3850 N=4096 mixed d=768 RTT=50 100 Mbps
+990/3850 N=4096 mixed d=768 RTT=50 100 Mbps
+1001/3850 N=4096 burst d=8 RTT=0 100 Mbps
+1012/3850 N=4096 burst d=8 RTT=0 100 Mbps
+1023/3850 N=4096 burst d=8 RTT=0 100 Mbps
+1034/3850 N=4096 burst d=8 RTT=0 100 Mbps
+1045/3850 N=4096 burst d=8 RTT=0 100 Mbps
+1056/3850 N=4096 burst d=8 RTT=50 100 Mbps
+1067/3850 N=4096 burst d=8 RTT=50 100 Mbps
+1078/3850 N=4096 burst d=8 RTT=50 100 Mbps
+1089/3850 N=4096 burst d=8 RTT=50 100 Mbps
+1100/3850 N=4096 burst d=8 RTT=50 100 Mbps
+1111/3850 N=4096 burst d=96 RTT=0 100 Mbps
+1122/3850 N=4096 burst d=96 RTT=0 100 Mbps
+1133/3850 N=4096 burst d=96 RTT=0 100 Mbps
+1144/3850 N=4096 burst d=96 RTT=0 100 Mbps
+1155/3850 N=4096 burst d=96 RTT=0 100 Mbps
+1166/3850 N=4096 burst d=96 RTT=50 100 Mbps
+1177/3850 N=4096 burst d=96 RTT=50 100 Mbps
+1188/3850 N=4096 burst d=96 RTT=50 100 Mbps
+1199/3850 N=4096 burst d=96 RTT=50 100 Mbps
+1210/3850 N=4096 burst d=96 RTT=50 100 Mbps
+1221/3850 N=4096 burst d=768 RTT=0 100 Mbps
+1232/3850 N=4096 burst d=768 RTT=0 100 Mbps
+1243/3850 N=4096 burst d=768 RTT=0 100 Mbps
+1254/3850 N=4096 burst d=768 RTT=0 100 Mbps
+1265/3850 N=4096 burst d=768 RTT=0 100 Mbps
+1276/3850 N=4096 burst d=768 RTT=50 100 Mbps
+1287/3850 N=4096 burst d=768 RTT=50 100 Mbps
+1298/3850 N=4096 burst d=768 RTT=50 100 Mbps
+1309/3850 N=4096 burst d=768 RTT=50 100 Mbps
+1320/3850 N=4096 burst d=768 RTT=50 100 Mbps
+1331/3850 N=4096 stride d=8 RTT=0 100 Mbps
+1342/3850 N=4096 stride d=8 RTT=0 100 Mbps
+1353/3850 N=4096 stride d=8 RTT=0 100 Mbps
+1364/3850 N=4096 stride d=8 RTT=0 100 Mbps
+1375/3850 N=4096 stride d=8 RTT=0 100 Mbps
+1386/3850 N=4096 stride d=8 RTT=50 100 Mbps
+1397/3850 N=4096 stride d=8 RTT=50 100 Mbps
+1408/3850 N=4096 stride d=8 RTT=50 100 Mbps
+1419/3850 N=4096 stride d=8 RTT=50 100 Mbps
+1430/3850 N=4096 stride d=8 RTT=50 100 Mbps
+1441/3850 N=4096 stride d=96 RTT=0 100 Mbps
+1452/3850 N=4096 stride d=96 RTT=0 100 Mbps
+1463/3850 N=4096 stride d=96 RTT=0 100 Mbps
+1474/3850 N=4096 stride d=96 RTT=0 100 Mbps
+1485/3850 N=4096 stride d=96 RTT=0 100 Mbps
+1496/3850 N=4096 stride d=96 RTT=50 100 Mbps
+1507/3850 N=4096 stride d=96 RTT=50 100 Mbps
+1518/3850 N=4096 stride d=96 RTT=50 100 Mbps
+1529/3850 N=4096 stride d=96 RTT=50 100 Mbps
+1540/3850 N=4096 stride d=96 RTT=50 100 Mbps
+1551/3850 N=4096 stride d=768 RTT=0 100 Mbps
+1562/3850 N=4096 stride d=768 RTT=0 100 Mbps
+1573/3850 N=4096 stride d=768 RTT=0 100 Mbps
+1584/3850 N=4096 stride d=768 RTT=0 100 Mbps
+1595/3850 N=4096 stride d=768 RTT=0 100 Mbps
+1606/3850 N=4096 stride d=768 RTT=50 100 Mbps
+1617/3850 N=4096 stride d=768 RTT=50 100 Mbps
+1628/3850 N=4096 stride d=768 RTT=50 100 Mbps
+1639/3850 N=4096 stride d=768 RTT=50 100 Mbps
+1650/3850 N=4096 stride d=768 RTT=50 100 Mbps
+1661/3850 N=4096 delete d=0 RTT=0 100 Mbps
+1672/3850 N=4096 delete d=0 RTT=0 100 Mbps
+1683/3850 N=4096 delete d=0 RTT=0 100 Mbps
+1694/3850 N=4096 delete d=0 RTT=0 100 Mbps
+1705/3850 N=4096 delete d=0 RTT=0 100 Mbps
+1716/3850 N=4096 body d=8 RTT=0 100 Mbps
+1727/3850 N=4096 body d=8 RTT=0 100 Mbps
+1738/3850 N=4096 body d=8 RTT=0 100 Mbps
+1749/3850 N=4096 body d=8 RTT=0 100 Mbps
+1760/3850 N=4096 body d=8 RTT=0 100 Mbps
+1771/3850 N=4096 delete d=8 RTT=0 100 Mbps
+1782/3850 N=4096 delete d=8 RTT=0 100 Mbps
+1793/3850 N=4096 delete d=8 RTT=0 100 Mbps
+1804/3850 N=4096 delete d=8 RTT=0 100 Mbps
+1815/3850 N=4096 delete d=8 RTT=0 100 Mbps
+1826/3850 N=4096 extra d=8 RTT=0 100 Mbps
+1837/3850 N=4096 extra d=8 RTT=0 100 Mbps
+1848/3850 N=4096 extra d=8 RTT=0 100 Mbps
+1859/3850 N=4096 extra d=8 RTT=0 100 Mbps
+1870/3850 N=4096 extra d=8 RTT=0 100 Mbps
+1881/3850 N=4096 duplicate d=1 RTT=0 100 Mbps
+1892/3850 N=4096 duplicate d=1 RTT=0 100 Mbps
+1903/3850 N=4096 duplicate d=1 RTT=0 100 Mbps
+1914/3850 N=4096 duplicate d=1 RTT=0 100 Mbps
+1925/3850 N=4096 duplicate d=1 RTT=0 100 Mbps
+1936/3850 N=32768 delete d=8 RTT=0 100 Mbps
+1947/3850 N=32768 delete d=8 RTT=0 100 Mbps
+1958/3850 N=32768 delete d=8 RTT=0 100 Mbps
+1969/3850 N=32768 delete d=8 RTT=0 100 Mbps
+1980/3850 N=32768 delete d=8 RTT=0 100 Mbps
+1991/3850 N=32768 delete d=8 RTT=50 100 Mbps
+2002/3850 N=32768 delete d=8 RTT=50 100 Mbps
+2013/3850 N=32768 delete d=8 RTT=50 100 Mbps
+2024/3850 N=32768 delete d=8 RTT=50 100 Mbps
+2035/3850 N=32768 delete d=8 RTT=50 100 Mbps
+2046/3850 N=32768 delete d=96 RTT=0 100 Mbps
+2057/3850 N=32768 delete d=96 RTT=0 100 Mbps
+2068/3850 N=32768 delete d=96 RTT=0 100 Mbps
+2079/3850 N=32768 delete d=96 RTT=0 100 Mbps
+2090/3850 N=32768 delete d=96 RTT=0 100 Mbps
+2101/3850 N=32768 delete d=96 RTT=50 100 Mbps
+2112/3850 N=32768 delete d=96 RTT=50 100 Mbps
+2123/3850 N=32768 delete d=96 RTT=50 100 Mbps
+2134/3850 N=32768 delete d=96 RTT=50 100 Mbps
+2145/3850 N=32768 delete d=96 RTT=50 100 Mbps
+2156/3850 N=32768 delete d=768 RTT=0 100 Mbps
+2167/3850 N=32768 delete d=768 RTT=0 100 Mbps
+2178/3850 N=32768 delete d=768 RTT=0 100 Mbps
+2189/3850 N=32768 delete d=768 RTT=0 100 Mbps
+2200/3850 N=32768 delete d=768 RTT=0 100 Mbps
+2211/3850 N=32768 delete d=768 RTT=50 100 Mbps
+2222/3850 N=32768 delete d=768 RTT=50 100 Mbps
+2233/3850 N=32768 delete d=768 RTT=50 100 Mbps
+2244/3850 N=32768 delete d=768 RTT=50 100 Mbps
+2255/3850 N=32768 delete d=768 RTT=50 100 Mbps
+2266/3850 N=32768 stale d=8 RTT=0 100 Mbps
+2277/3850 N=32768 stale d=8 RTT=0 100 Mbps
+2288/3850 N=32768 stale d=8 RTT=0 100 Mbps
+2299/3850 N=32768 stale d=8 RTT=0 100 Mbps
+2310/3850 N=32768 stale d=8 RTT=0 100 Mbps
+2321/3850 N=32768 stale d=8 RTT=50 100 Mbps
+2332/3850 N=32768 stale d=8 RTT=50 100 Mbps
+2343/3850 N=32768 stale d=8 RTT=50 100 Mbps
+2354/3850 N=32768 stale d=8 RTT=50 100 Mbps
+2365/3850 N=32768 stale d=8 RTT=50 100 Mbps
+2376/3850 N=32768 stale d=96 RTT=0 100 Mbps
+2387/3850 N=32768 stale d=96 RTT=0 100 Mbps
+2398/3850 N=32768 stale d=96 RTT=0 100 Mbps
+2409/3850 N=32768 stale d=96 RTT=0 100 Mbps
+2420/3850 N=32768 stale d=96 RTT=0 100 Mbps
+2431/3850 N=32768 stale d=96 RTT=50 100 Mbps
+2442/3850 N=32768 stale d=96 RTT=50 100 Mbps
+2453/3850 N=32768 stale d=96 RTT=50 100 Mbps
+2464/3850 N=32768 stale d=96 RTT=50 100 Mbps
+2475/3850 N=32768 stale d=96 RTT=50 100 Mbps
+2486/3850 N=32768 stale d=768 RTT=0 100 Mbps
+2497/3850 N=32768 stale d=768 RTT=0 100 Mbps
+2508/3850 N=32768 stale d=768 RTT=0 100 Mbps
+2519/3850 N=32768 stale d=768 RTT=0 100 Mbps
+2530/3850 N=32768 stale d=768 RTT=0 100 Mbps
+2541/3850 N=32768 stale d=768 RTT=50 100 Mbps
+2552/3850 N=32768 stale d=768 RTT=50 100 Mbps
+2563/3850 N=32768 stale d=768 RTT=50 100 Mbps
+2574/3850 N=32768 stale d=768 RTT=50 100 Mbps
+2585/3850 N=32768 stale d=768 RTT=50 100 Mbps
+2596/3850 N=32768 mixed d=8 RTT=0 100 Mbps
+2607/3850 N=32768 mixed d=8 RTT=0 100 Mbps
+2618/3850 N=32768 mixed d=8 RTT=0 100 Mbps
+2629/3850 N=32768 mixed d=8 RTT=0 100 Mbps
+2640/3850 N=32768 mixed d=8 RTT=0 100 Mbps
+2651/3850 N=32768 mixed d=8 RTT=50 100 Mbps
+2662/3850 N=32768 mixed d=8 RTT=50 100 Mbps
+2673/3850 N=32768 mixed d=8 RTT=50 100 Mbps
+2684/3850 N=32768 mixed d=8 RTT=50 100 Mbps
+2695/3850 N=32768 mixed d=8 RTT=50 100 Mbps
+2706/3850 N=32768 mixed d=96 RTT=0 100 Mbps
+2717/3850 N=32768 mixed d=96 RTT=0 100 Mbps
+2728/3850 N=32768 mixed d=96 RTT=0 100 Mbps
+2739/3850 N=32768 mixed d=96 RTT=0 100 Mbps
+2750/3850 N=32768 mixed d=96 RTT=0 100 Mbps
+2761/3850 N=32768 mixed d=96 RTT=50 100 Mbps
+2772/3850 N=32768 mixed d=96 RTT=50 100 Mbps
+2783/3850 N=32768 mixed d=96 RTT=50 100 Mbps
+2794/3850 N=32768 mixed d=96 RTT=50 100 Mbps
+2805/3850 N=32768 mixed d=96 RTT=50 100 Mbps
+2816/3850 N=32768 mixed d=768 RTT=0 100 Mbps
+2827/3850 N=32768 mixed d=768 RTT=0 100 Mbps
+2838/3850 N=32768 mixed d=768 RTT=0 100 Mbps
+2849/3850 N=32768 mixed d=768 RTT=0 100 Mbps
+2860/3850 N=32768 mixed d=768 RTT=0 100 Mbps
+2871/3850 N=32768 mixed d=768 RTT=50 100 Mbps
+2882/3850 N=32768 mixed d=768 RTT=50 100 Mbps
+2893/3850 N=32768 mixed d=768 RTT=50 100 Mbps
+2904/3850 N=32768 mixed d=768 RTT=50 100 Mbps
+2915/3850 N=32768 mixed d=768 RTT=50 100 Mbps
+2926/3850 N=32768 burst d=8 RTT=0 100 Mbps
+2937/3850 N=32768 burst d=8 RTT=0 100 Mbps
+2948/3850 N=32768 burst d=8 RTT=0 100 Mbps
+2959/3850 N=32768 burst d=8 RTT=0 100 Mbps
+2970/3850 N=32768 burst d=8 RTT=0 100 Mbps
+2981/3850 N=32768 burst d=8 RTT=50 100 Mbps
+2992/3850 N=32768 burst d=8 RTT=50 100 Mbps
+3003/3850 N=32768 burst d=8 RTT=50 100 Mbps
+3014/3850 N=32768 burst d=8 RTT=50 100 Mbps
+3025/3850 N=32768 burst d=8 RTT=50 100 Mbps
+3036/3850 N=32768 burst d=96 RTT=0 100 Mbps
+3047/3850 N=32768 burst d=96 RTT=0 100 Mbps
+3058/3850 N=32768 burst d=96 RTT=0 100 Mbps
+3069/3850 N=32768 burst d=96 RTT=0 100 Mbps
+3080/3850 N=32768 burst d=96 RTT=0 100 Mbps
+3091/3850 N=32768 burst d=96 RTT=50 100 Mbps
+3102/3850 N=32768 burst d=96 RTT=50 100 Mbps
+3113/3850 N=32768 burst d=96 RTT=50 100 Mbps
+3124/3850 N=32768 burst d=96 RTT=50 100 Mbps
+3135/3850 N=32768 burst d=96 RTT=50 100 Mbps
+3146/3850 N=32768 burst d=768 RTT=0 100 Mbps
+3157/3850 N=32768 burst d=768 RTT=0 100 Mbps
+3168/3850 N=32768 burst d=768 RTT=0 100 Mbps
+3179/3850 N=32768 burst d=768 RTT=0 100 Mbps
+3190/3850 N=32768 burst d=768 RTT=0 100 Mbps
+3201/3850 N=32768 burst d=768 RTT=50 100 Mbps
+3212/3850 N=32768 burst d=768 RTT=50 100 Mbps
+3223/3850 N=32768 burst d=768 RTT=50 100 Mbps
+3234/3850 N=32768 burst d=768 RTT=50 100 Mbps
+3245/3850 N=32768 burst d=768 RTT=50 100 Mbps
+3256/3850 N=32768 stride d=8 RTT=0 100 Mbps
+3267/3850 N=32768 stride d=8 RTT=0 100 Mbps
+3278/3850 N=32768 stride d=8 RTT=0 100 Mbps
+3289/3850 N=32768 stride d=8 RTT=0 100 Mbps
+3300/3850 N=32768 stride d=8 RTT=0 100 Mbps
+3311/3850 N=32768 stride d=8 RTT=50 100 Mbps
+3322/3850 N=32768 stride d=8 RTT=50 100 Mbps
+3333/3850 N=32768 stride d=8 RTT=50 100 Mbps
+3344/3850 N=32768 stride d=8 RTT=50 100 Mbps
+3355/3850 N=32768 stride d=8 RTT=50 100 Mbps
+3366/3850 N=32768 stride d=96 RTT=0 100 Mbps
+3377/3850 N=32768 stride d=96 RTT=0 100 Mbps
+3388/3850 N=32768 stride d=96 RTT=0 100 Mbps
+3399/3850 N=32768 stride d=96 RTT=0 100 Mbps
+3410/3850 N=32768 stride d=96 RTT=0 100 Mbps
+3421/3850 N=32768 stride d=96 RTT=50 100 Mbps
+3432/3850 N=32768 stride d=96 RTT=50 100 Mbps
+3443/3850 N=32768 stride d=96 RTT=50 100 Mbps
+3454/3850 N=32768 stride d=96 RTT=50 100 Mbps
+3465/3850 N=32768 stride d=96 RTT=50 100 Mbps
+3476/3850 N=32768 stride d=768 RTT=0 100 Mbps
+3487/3850 N=32768 stride d=768 RTT=0 100 Mbps
+3498/3850 N=32768 stride d=768 RTT=0 100 Mbps
+3509/3850 N=32768 stride d=768 RTT=0 100 Mbps
+3520/3850 N=32768 stride d=768 RTT=0 100 Mbps
+3531/3850 N=32768 stride d=768 RTT=50 100 Mbps
+3542/3850 N=32768 stride d=768 RTT=50 100 Mbps
+3553/3850 N=32768 stride d=768 RTT=50 100 Mbps
+3564/3850 N=32768 stride d=768 RTT=50 100 Mbps
+3575/3850 N=32768 stride d=768 RTT=50 100 Mbps
+3586/3850 N=32768 delete d=0 RTT=0 100 Mbps
+3597/3850 N=32768 delete d=0 RTT=0 100 Mbps
+3608/3850 N=32768 delete d=0 RTT=0 100 Mbps
+3619/3850 N=32768 delete d=0 RTT=0 100 Mbps
+3630/3850 N=32768 delete d=0 RTT=0 100 Mbps
+3641/3850 N=32768 body d=8 RTT=0 100 Mbps
+3652/3850 N=32768 body d=8 RTT=0 100 Mbps
+3663/3850 N=32768 body d=8 RTT=0 100 Mbps
+3674/3850 N=32768 body d=8 RTT=0 100 Mbps
+3685/3850 N=32768 body d=8 RTT=0 100 Mbps
+3696/3850 N=32768 delete d=8 RTT=0 100 Mbps
+3707/3850 N=32768 delete d=8 RTT=0 100 Mbps
+3718/3850 N=32768 delete d=8 RTT=0 100 Mbps
+3729/3850 N=32768 delete d=8 RTT=0 100 Mbps
+3740/3850 N=32768 delete d=8 RTT=0 100 Mbps
+3751/3850 N=32768 extra d=8 RTT=0 100 Mbps
+3762/3850 N=32768 extra d=8 RTT=0 100 Mbps
+3773/3850 N=32768 extra d=8 RTT=0 100 Mbps
+3784/3850 N=32768 extra d=8 RTT=0 100 Mbps
+3795/3850 N=32768 extra d=8 RTT=0 100 Mbps
+3806/3850 N=32768 duplicate d=1 RTT=0 100 Mbps
+3817/3850 N=32768 duplicate d=1 RTT=0 100 Mbps
+3828/3850 N=32768 duplicate d=1 RTT=0 100 Mbps
+3839/3850 N=32768 duplicate d=1 RTT=0 100 Mbps
+3850/3850 N=32768 duplicate d=1 RTT=0 100 Mbps
+
+> ('audit_report.py', 'F:\\continummm\\SynMem-Experiment-09-Slot-Recovery\\SynMem_09\\results\\e09_20261225_204322_500300')
+STOP AND RETAIN E1-E8

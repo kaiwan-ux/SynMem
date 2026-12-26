@@ -1,0 +1,3 @@
+# Package validation
+
+Local environment: Python 3.12.16. Five unit tests pass: Merkle incremental parity, Merkle batched real TCP reconciliation, integrity ablation, original policy parity, and frozen plan count. The local non-native smoke executes seven recovery arms, 91 recovery trials, 18 ablations, and 4 durable writes, with the automated audit. Native Go and Minisketch builds are not available in this execution environment; therefore their adapters are not locally integration-tested. The user must run the native smoke before the full experiment. No benchmark outcomes are shipped as paper results.

@@ -1,6 +1,6 @@
 # SynMem — experimental reproducibility artifact
 
-SynMem evaluates verified continuity of explicitly recorded agent memory using content-sensitive identifiers, invertible Bloom lookup tables (IBLTs), a complete-state certificate, and verified recovery. This repository contains the **six completed experimental studies, E01–E06**, their native engine dependencies, configurations, raw measurements, analysis scripts, audits and figures.
+SynMem evaluates verified continuity of explicitly recorded agent memory using content-sensitive identifiers, invertible Bloom lookup tables (IBLTs), a complete-state certificate, and verified recovery. This repository contains the **experimental record from E01 through E09**, their native engine dependencies, configurations, raw measurements, analysis scripts, audits and figures.
 
 ## Start here
 
@@ -18,7 +18,7 @@ python verify_release.py
 
 This checks the published artifact and source hashes without running model inference or modifying archived experimental records. See the reproduction guide for deeper experiment-specific checks. Run fresh experiments in new output directories.
 
-## Six experiments
+## Experiments E01–E09
 
 | Study | Research question and principal evidence | Run files |
 |---|---|---|
@@ -28,11 +28,17 @@ This checks the published artifact and source hashes without running model infer
 | **E04 — Concurrent recovery** | Deterministically scheduled SQLite WAL writer overlap. 1,260 reader trials and 33 separate writer-admission contests. Pinned snapshots and epoch rechecks were evaluated as proposed wrappers. | [Method](SynMem_Experiment_04/Experiment_04/README.md) · [Main analysis](SynMem_Experiment_04/Experiment_04/e04_main/analysis_report.md) |
 | **E05 — Downstream actions** | Source-conditioned Mem2ActBench adaptation with 100 distinct main tasks, two model families and five matched memory conditions. One thousand logical observations from 600 unique actual API responses. | [Method](SynMem_Experiment_05/Experiment_05/README.md) · [Original 40](SynMem_Experiment_05/Experiment_05/e05_findings.md) · [Combined 100](SynMem_Experiment_05/Experiment_05/e05_extension_60/combined_analysis.md) |
 | **E06 — Adaptive recovery** | Six common-gate policies under a matched localhost TCP grid. 1,320 main and 108 large-state executions; no incorrect releases. Adaptive-manifest can save traffic while competing controls sometimes recover faster. | [Method](SynMem_Experiment_06/Experiment_06/README.md) · [Findings](SynMem_Experiment_06/Experiment_06/findings.md) · [Audit](SynMem_Experiment_06/Experiment_06/independent_audit.txt) |
+| **E07A — Official Rateless IBLT pilot** | 160 executions, 140 exact returns, 20 required refusals and zero wrong releases. The budgeted route showed limited incremental benefit over the unbudgeted codec. | [Protocol](SynMem_Experiment_07_Official/PROTOCOL.md) · [Findings](SynMem_Experiment_07_Official/results/findings.md) |
+| **E07B — Cost-aware recovery** | 720 executions and zero wrong releases. The cost-aware policy failed its frozen feasibility screen against official batched Rateless IBLT. | [Protocol](SynMem_Experiment_07B/PROTOCOL.md) · [Findings](SynMem_Experiment_07B/results/findings.md) |
+| **E07C — Deferred selective recovery** | 1,008 executions and zero wrong releases. Both the general and specialized feasibility screens failed. | [Protocol](SynMem_Experiment_07C/PROTOCOL.md) · [Findings](SynMem_Experiment_07C/results/findings.md) |
+| **E08 — Strong baselines** | 1,326 recovery executions, 162 ablations and 216 durable writes. All ten methods recovered every primary case exactly. Several strong baselines outperformed the historical hybrid in matched comparisons. | [Protocol](SynMem_Experiment_08/PROTOCOL.md) · [Findings](SynMem_Experiment_08/results/findings.md) |
+| **E09 — Slot recovery** | 3,850 executions. The candidate recovered all 340 recoverable cases and made no wrong releases. It failed performance thresholds against six of seven external baselines. | [Protocol](SynMem_Experiment_09_Slot_Recovery/PROTOCOL.md) · [Results](SynMem_Experiment_09_Slot_Recovery/results/summary.md) |
+| **E09 — Agent reliability** | GPT-OSS 120B completed 480 trials. Qwen 3.8 27B completed a balanced 240-trial subset. On the matched subset, each checked method yielded 48/60 correct actions and zero wrong actions for both models. | [Protocol](SynMem_Experiment_09_Agent_Reliability/PROTOCOL.md) · [GPT-OSS](SynMem_Experiment_09_Agent_Reliability/full_gptoss/findings.md) · [Qwen audit](SynMem_Experiment_09_Agent_Reliability/full_qwen/subset_status.json) · [Matched comparison](SynMem_Experiment_09_Agent_Reliability/model_comparison/comparison_subset_240.md) |
 
 ## Artifact scope
 
-The three original engine source files appear at their original relative paths, and the bundled copies in E04–E06 are retained for compatibility with their archived runners. They are shared dependencies of the six studies. File byte identity is preserved, including source files referenced by recorded hashes. Trial results use their original folder names and explicitly retain safety refusals, wrong raw releases, invalid model outputs, protocol amendments and relevant execution diagnostics.
+The three original engine source files appear at their original relative paths, and the bundled copies in E04 and subsequent studies are retained for compatibility with their archived runners. They are shared dependencies of the studies. File byte identity is preserved, including source files referenced by recorded hashes. Trial results use their original folder names and explicitly retain safety refusals, wrong raw releases, invalid model outputs, protocol amendments and relevant execution diagnostics.
 
-The six studies test different interfaces and must be interpreted with their own denominators. Memory-state completeness, costs, snapshot freshness, and downstream action correctness are separate measured outcomes. Synthetic repeated workloads and matched model prompts do not establish independent production trials or general superiority. E01 uses an instrumented snapshot authority; E02 native SQLite accounting differs from E03/E06 framed TCP bytes; E03 loopback delay controls and two-host LAN are separate; E04 wrappers are extensions; E05 is an adapted, source-conditioned benchmark.
+The studies test different interfaces and must be interpreted with their own denominators. Memory-state completeness, costs, snapshot freshness, and downstream action correctness are separate measured outcomes. Synthetic repeated workloads and matched model prompts do not establish independent production trials or general superiority. E01 uses an instrumented snapshot authority; E02 native SQLite accounting differs from E03/E06 framed TCP bytes; E03 loopback delay controls and two-host LAN are separate; E04 wrappers are extensions; E05 is an adapted, source-conditioned benchmark.
 
 Only the experimental artifact and required dependencies are published. Duplicate result ZIPs, bytecode, temporary databases, credentials, unpublished paper drafts and unused E05 pre-inference plans are omitted. The E01 demo is clearly labeled synthetic and the failed E02 pilot is retained separately from measured results. See [publication scope](DATA_AND_LICENSE.md) for the full distinction.

@@ -1,0 +1,7 @@
+method,fault,n,scenario_clusters,success_delta_ci_low,success_delta_ci_high,unchecked_wrong_checked_refused,unchecked_wrong_checked_success,unchecked_success_checked_wrong,success_delta_pp,wrong_action_delta_pp
+checked_full,ALL,20,4,60.0,60.0,4,8,0,60.0,-60.0
+checked_full,clean,4,4,0,0,0,0,0,0.0,0.0
+checked_full,stale,4,4,100,100,0,4,0,100.0,-100.0
+checked_full,deletion,4,4,100,100,0,0,0,100.0,0.0
+checked_full,corruption,4,4,100,100,0,4,0,100.0,-100.0
+checked_full,blocked_stale,4,4,0,0,4,0,0,0.0,-100.0

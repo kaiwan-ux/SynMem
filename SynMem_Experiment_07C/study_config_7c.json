@@ -1,0 +1,13 @@
+{
+  "scope":"E07C final developmental pilot; prospective new cases, not SOTA confirmation",
+  "records":[2000,12000],
+  "payload_bytes":256,
+  "seeds":[811,997],
+  "faults":["delete","stale","mixed"],
+  "difference_fractions":[0.02,0.30],
+  "rtt_ms":[5,70],
+  "bandwidth_mbps":[20,500],
+  "controls":[["delete",0,false],["delete",32,true],["extra",32,true],["body",32,false]],
+  "control_rtt_ms":5,
+  "control_bandwidth_mbps":500
+}

@@ -1,0 +1,12 @@
+{
+  "url": "https://github.com/bitcoin-core/minisketch.git",
+  "commit": "d44dca4e3f64a8db6335e444fdbb6da2d15a028b",
+  "library": "mini_build\\bin\\libminisketch.dll",
+  "sha256": "d56d833284abb6c7b11631967155fb617ff1dec535d33904c4216fe56c4d12e1",
+  "implementation": 1,
+  "upstream_tests": "PASS",
+  "adapter_selftest": "PASS",
+  "cmake": "cmake version 3.31.10\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+  "source_dirty": false,
+  "source_archive_sha256": "b64265e91e4b53996325663654ab8645f00d03c3f449249210e8a01a06f00c8c"
+}

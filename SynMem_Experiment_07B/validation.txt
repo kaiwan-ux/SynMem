@@ -1,0 +1,25 @@
+test_cost_responds_to_network (test_7b.Tests.test_cost_responds_to_network) ... ok
+test_design_coverage (test_7b.Tests.test_design_coverage) ... ok
+test_estimation_clean_and_equal_count (test_7b.Tests.test_estimation_clean_and_equal_count) ... ok
+test_estimator_gap_lower_bound (test_7b.Tests.test_estimator_gap_lower_bound) ... ok
+test_fake_end_to_end_and_audit_rejection (test_7b.Tests.test_fake_end_to_end_and_audit_rejection) ... Planned 8 cases / 72 executions
+9/72 N=100 delete d=10 RTT=0 bw=1000
+18/72 N=100 delete d=50 RTT=0 bw=1000
+27/72 N=100 stale d=10 RTT=0 bw=1000
+36/72 N=100 stale d=50 RTT=0 bw=1000
+45/72 N=100 delete d=0 RTT=0 bw=1000
+54/72 N=100 delete d=8 RTT=0 bw=1000
+63/72 N=100 extra d=8 RTT=0 bw=1000
+72/72 N=100 body d=8 RTT=0 bw=1000
+ok
+test_fake_adapter_difference (test_adapter.Tests.test_fake_adapter_difference) ... ok
+test_mock_pilot_does_not_pass_official_audit (test_adapter.Tests.test_mock_pilot_does_not_pass_official_audit) ... 5/15 runs, N=100 fault=delete d=8 RTT=0
+10/15 runs, N=100 fault=delete d=8 RTT=0
+15/15 runs, N=100 fault=extra d=8 RTT=0
+ok
+test_tcp_official_path_mock (test_adapter.Tests.test_tcp_official_path_mock) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.596s
+
+OK

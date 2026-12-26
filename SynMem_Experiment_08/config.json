@@ -1,0 +1,13 @@
+{
+  "records": [1000, 10000, 100000],
+  "seeds": [811, 1621, 2707],
+  "faults": ["delete", "stale"],
+  "fractions": [0.001, 0.02],
+  "rtt_ms": [0, 40],
+  "primary_bandwidth_mbps": 100,
+  "payload_bytes": 256,
+  "controls": [["delete", 0, false], ["delete", 8, true], ["extra", 8, true], ["body", 8, false], ["mixed", 32, false]],
+  "control_rtt_ms": 10,
+  "write_repetitions": 12,
+  "write_batches": [1, 16]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "archive": "e08_review_20261223_133814_110316_complete.zip",
+  "verified_archive_entries": 63,
+  "frozen_source_files": 42,
+  "recovery_rows": 1326,
+  "matched_cases": 123,
+  "outcome_counts": {
+    "exact": 1218,
+    "refused": 108
+  },
+  "recoverable_refusals": 18,
+  "required_refusals": 90,
+  "ablation_counts": {
+    "body_only": {
+      "exact": 9,
+      "wrong_release": 36,
+      "refused": 9
+    },
+    "id_only": {
+      "exact": 9,
+      "refused": 36,
+      "wrong_release": 9
+    },
+    "both": {
+      "exact": 9,
+      "refused": 45
+    }
+  },
+  "durable_write_rows": 216,
+  "checks": [
+    "raw CSV parity",
+    "count and matched coverage",
+    "frame accounting",
+    "returned body digests",
+    "refusal safety",
+    "write parity",
+    "primary median recomputation",
+    "source and archive SHA-256"
+  ],
+  "limitations": "Independent verification of stored records and aggregates. No independent replay of all timed trials."
+}

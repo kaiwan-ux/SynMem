@@ -1,0 +1,89 @@
+{
+  "identity": {
+    "experiment": "E9-agent",
+    "mode": "local-smoke",
+    "model": "OFFLINE_DIAGNOSTIC",
+    "methods": [
+      "unchecked",
+      "checked_full"
+    ],
+    "faults": [
+      "clean",
+      "stale",
+      "deletion",
+      "corruption",
+      "blocked_stale"
+    ],
+    "scenarios": [
+      {
+        "id": "S00",
+        "item": "item000x700195",
+        "tool": "route_package",
+        "old": "wh-867934",
+        "new": "wh-882644",
+        "seed": 90210,
+        "records": 160,
+        "rtt_ms": 0
+      },
+      {
+        "id": "S01",
+        "item": "item001x200146",
+        "tool": "assign_ticket",
+        "old": "team-225527",
+        "new": "team-475752",
+        "seed": 90211,
+        "records": 1000,
+        "rtt_ms": 0
+      },
+      {
+        "id": "S02",
+        "item": "item002x669928",
+        "tool": "schedule_visit",
+        "old": "site-844394",
+        "new": "site-433904",
+        "seed": 90212,
+        "records": 160,
+        "rtt_ms": 40
+      },
+      {
+        "id": "S03",
+        "item": "item003x314926",
+        "tool": "store_document",
+        "old": "folder-875889",
+        "new": "folder-196673",
+        "seed": 90213,
+        "records": 1000,
+        "rtt_ms": 40
+      }
+    ],
+    "source": {
+      "agent.py": "60cc327d6cb29ea0a3bb8a05944439a0337a7229df553eede6a379c9ffce5eb5",
+      "air.py": "0bd457463dbde28b103fe541f26e9226ae936dc95b70d54c60a481ecf982068e",
+      "analyze.py": "7db92e70ec3f21f32a36bc463c0547258d098fa4522fa48698b6e62d0fdcbfcb",
+      "commitment.py": "43b792c2633b49ae4a17f295a8a22d8575dbd22e57387ba5429bbbc428d994db",
+      "core.py": "17df64daf4199ff7c35c1eb91fdfcd01e6c4a65f7573e60b3dd1696c1497b5b1",
+      "cost_policy.py": "100b21ef49cf394aa1cf81e48a94f8cd5447d4636ff6f7c6efc43c90356336bf",
+      "deferred_policy.py": "fc98b95b0f744a7f90ca15bf05ef3e7335887ea60fcf2994cbc7c566feab0b94",
+      "merkle.py": "915ee2f4db48cc43f4acf40f25bf6492a3530867cfeac3f7e5aed5729c59b440",
+      "official.py": "62c784b6a387f57f6224583689a1eb6d4550af9fc8fa6c586a3d7f86b1cd1154",
+      "prefix.py": "e0954812c8ca261f6ecb035f8eb7afa7e5a425e8d2a53f1aec498dfc464575cf",
+      "prepare.py": "a9ce040d1bff0ca5df1faf39a5b5c7254133c6754d9eacfab8fa6768364836e6",
+      "progressive.py": "55ee3bc4efbf6183eb8ca20587c33b9485fe60e186e311613708546af23c57f0",
+      "recovery_7c.py": "b272a24229906272961ddf68f45f834b5005bc79fb03fc1e1c7f631274850260",
+      "run.py": "729984a2386f0c8fe65d4f88a77faeba01a3042eac3c47a9674c08b5f873d978",
+      "test_agent.py": "35ffeee0b1fdcde73f067a06c2dd7890fe70c83bb39af41e5c33971a8d7ba429",
+      "workload.py": "f5381d4e9dcefa5b90c7e7846b9e64b47f09bca682627c727513d0d6f6183855"
+    },
+    "build": null,
+    "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+    "cpu": 4,
+    "sqlite": "3.45.3",
+    "api_base": null,
+    "planned_rows": 40,
+    "bandwidth_mbps": 100.0
+  },
+  "status": "COMPLETE",
+  "completed": 40
+}

@@ -1,0 +1,1 @@
+Go compiler 1.21+ not found. Install it from https://go.dev/dl/ and reopen terminal.

@@ -1,0 +1,15 @@
+all modules verified
+ok  	github.com/yangl1996/riblt	(cached)
+ok  	github.com/yangl1996/riblt/cmd/synmembridge	(cached)
+F:\continummm\SynMem-Experiment-08-Strong-Baselines\SynMem_Experiment_08\bin\synmembridge.exe: go1.27.1
+	path	github.com/yangl1996/riblt/cmd/synmembridge
+	mod	github.com/yangl1996/riblt	(devel)	
+	dep	github.com/dchest/siphash	v1.2.3	h1:QXwFc8cFOR2dSa/gE6o/HokBMWtLUaNDVd+22aKHeEA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,gotestjsonbuildtext=1,httpcookiemaxnum=0,httplaxcontentlength=1,httpmuxgo121=1,httpservecontentkeepheaders=1,multipathtcp=0,randseednop=0,rsa1024min=0,tlsmlkem=0,tlssecpmlkem=0,tlssha1=1,tracebacklabels=0,updatemaxprocs=0,urlmaxqueryparams=0,urlstrictcolons=0,winreadlinkvolume=0,winsymlink=0,x509negativeserial=1,x509rsacrt=0,x509sha256skid=0,x509sslcertoverrideplatform=0,x509usepolicies=0
+	build	CGO_ENABLED=1
+	build	GOARCH=amd64
+	build	GOOS=windows
+	build	GOAMD64=v1

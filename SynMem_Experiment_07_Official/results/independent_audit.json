@@ -1,0 +1,22 @@
+{
+  "audit": "PASS",
+  "supplied_manifest_entries": 36,
+  "upstream_files_verified": 13,
+  "rows": 160,
+  "cases": 32,
+  "primary_pairs": 20,
+  "exact": 140,
+  "refused": 20,
+  "wrong": 0,
+  "budget_violations": 0,
+  "budget_paths": {
+    "already_exact": 4,
+    "progressive": 26,
+    "manifest": 2
+  },
+  "uncapped_paths": {
+    "already_exact": 4,
+    "progressive": 28
+  },
+  "scope": "Reconstructed deterministic targets, fault differences, order, full case coverage, source/executable/config hashes, CSV parity and matched metrics. Runtime full map equality and socket timing are independently checked by recorded evaluator hashes and counters, not re-measured."
+}

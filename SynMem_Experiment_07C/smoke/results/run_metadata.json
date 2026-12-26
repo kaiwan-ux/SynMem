@@ -1,0 +1,121 @@
+{
+  "scope": "SMOKE ONLY; not evaluation",
+  "config": {
+    "scope": "SMOKE ONLY; not evaluation",
+    "records": [
+      200
+    ],
+    "payload_bytes": 256,
+    "seeds": [
+      811
+    ],
+    "faults": [
+      "delete",
+      "stale",
+      "mixed"
+    ],
+    "difference_fractions": [
+      0.1,
+      0.5
+    ],
+    "rtt_ms": [
+      0
+    ],
+    "bandwidth_mbps": [
+      1000
+    ],
+    "controls": [
+      [
+        "delete",
+        0,
+        false
+      ],
+      [
+        "delete",
+        32,
+        true
+      ],
+      [
+        "extra",
+        32,
+        true
+      ],
+      [
+        "body",
+        32,
+        false
+      ]
+    ],
+    "control_rtt_ms": 5,
+    "control_bandwidth_mbps": 500
+  },
+  "methods": [
+    "e06_hybrid",
+    "manifest",
+    "official_batched",
+    "official_budget",
+    "cap_only",
+    "air_7b",
+    "deferred_gap",
+    "deferred_full",
+    "synmem_7c"
+  ],
+  "cases": 10,
+  "planned_rows": 90,
+  "provenance": {
+    "upstream_commit": "4afa6bc06cb2237d9ea273a51d97a7e05b3f573b",
+    "upstream_archive_sha256": "a8061782c11eba6b564471b81ca8f070f96e99518a885f1101fec1e9b985a88a",
+    "upstream_files": {
+      "LICENSE": "1417293c039bf8072f854904147d1725f765fdb98b8169ff549cc195df5576e7",
+      "README": "8e49e779b3314af3abaf8a45270db5adf9245cfe11aabdec22fdd43d75faeae5",
+      "codec_test.go": "fdbef78978b2dde179ff79f329623a0c66e081b9ded26f9293c8308d154492f1",
+      "decoder.go": "4d9b29ef1fb674b62c30f27d7c69e81f414c7cfb5b70654685413b6b0cabc90a",
+      "encoder.go": "9999a6faba079a80ddd933940b773f84232f4220e73ff421a0585bc794b5e228",
+      "example_test.go": "e2855ec2a5fa69a9d3242ef668102e42058af1b97dacc909205055cabe66001e",
+      "go.mod": "ef41dae6e4a6dea8ce46b8d7c5a795f6a4de3a0b92890de4b3a3914de99af259",
+      "go.sum": "3c43c7ca6e87b5b9395ab5185f8448c28b34b5af83d682deb5c39d2bd6c228a6",
+      "mapping.go": "d08ec0071d9052100e0299fa7144c54023a420f75ac06462821e4f0ace843fbb",
+      "mapping_test.go": "56e21deb8f8184ddf3380a48269024078a406916ee4d3938c703566137427293",
+      "sketch.go": "cb9e4dce8b1b73aabe3f2842f0a320135f3ac6743db6ad5746ddd782b662539d",
+      "sketch_test.go": "f05080e70de431f980a6582517ff2bfba5a90e56037b11c136288fb3b1772db5",
+      "symbol.go": "104dfa961035cbc10acc047e277a37d2d220ef6f5def1b4de278f7bef4f5fb15"
+    },
+    "go_version": "go version go1.27.1 windows/amd64",
+    "bridge_source_sha256": "feaabdffdde275ad86114559f97a12d1c814aabc6a06c309978d9764d9ad31a2",
+    "executable_sha256": "a6e163517448594c37635bc93fa4e187a77de6df297c1424bb13b62c313b9b18",
+    "upstream_tests": "PASS",
+    "bridge_selftest": "PASS",
+    "build_log_sha256": "cc20d41bad5987eae9a63613854c1ac0576a603b4dffe05a21c9457f3df47c5e",
+    "mode": "official_upstream_go",
+    "harness_sha256": {
+      "core.py": "3b1d790bf932b3d36cfe8a38c5ba46ffc3152b6d8fce32e29a926db2c61524ba",
+      "progressive.py": "55ee3bc4efbf6183eb8ca20587c33b9485fe60e186e311613708546af23c57f0",
+      "prefix.py": "e0954812c8ca261f6ecb035f8eb7afa7e5a425e8d2a53f1aec498dfc464575cf",
+      "official.py": "62c784b6a387f57f6224583689a1eb6d4550af9fc8fa6c586a3d7f86b1cd1154",
+      "air.py": "0bd457463dbde28b103fe541f26e9226ae936dc95b70d54c60a481ecf982068e",
+      "cost_policy.py": "100b21ef49cf394aa1cf81e48a94f8cd5447d4636ff6f7c6efc43c90356336bf",
+      "recovery_7b.py": "60611ad437d1a97f7c9db92133c491f41d26614f37bbb4bd62e9f96f86cd624e",
+      "run_7c.py": "8cab8262506ab95c1c6454807dff9fdbcbf1e9718d5ec89735298f10d67bd73d",
+      "study_config_7c.json": "3eea9dcbde50115a94133d916db4121beb2920c3aea8da8d93be6aabc41153d9",
+      "e06_runner_reference.py": "5fbd0de53659c6ebf4e556d772db06c63ed53b34eab3bc3de53ef48485ff4a88",
+      "audit_7c.py": "4b36ecc758b461a138173c3d638722612297443d244d066b51305b92bee551ee",
+      "deferred_policy.py": "fc98b95b0f744a7f90ca15bf05ef3e7335887ea60fcf2994cbc7c566feab0b94",
+      "recovery_7c.py": "b272a24229906272961ddf68f45f834b5005bc79fb03fc1e1c7f631274850260",
+      "workloads_7c.py": "84859038d60ab1f2ab730d869deb49b5d1d3d8294bb58cd86353f466f74accfb"
+    }
+  },
+  "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+  "machine": "AMD64",
+  "logical_cpus": 4,
+  "sqlite": "3.45.3",
+  "status": "COMPLETE",
+  "setup": [
+    {
+      "records": 200,
+      "setup_ms": 49.81469999984256
+    }
+  ],
+  "completed_rows": 90
+}

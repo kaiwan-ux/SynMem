@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "mode": "NATIVE_SMOKE",
+  "recovery_rows": 130,
+  "ablation_rows": 18,
+  "write_rows": 4,
+  "native": true
+}

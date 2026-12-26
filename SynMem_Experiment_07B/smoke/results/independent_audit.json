@@ -1,0 +1,24 @@
+{
+  "audit": "PASS",
+  "scope": "SMOKE ONLY; not evaluation",
+  "rows": 54,
+  "cases": 6,
+  "primary": 2,
+  "outcomes": {
+    "exact": 45,
+    "refused": 9
+  },
+  "matched_pair_rows_verified": 144,
+  "stratum_rows_verified": 18,
+  "controller_estimates_verified": 24,
+  "wrong_releases": 0,
+  "budget_violations": 0,
+  "feasibility_criteria": {
+    "latency": false,
+    "bytes": false,
+    "joint": false,
+    "regressions": false
+  },
+  "union_regressions_over_10pct": 2,
+  "feasibility_screen": null
+}

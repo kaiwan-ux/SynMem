@@ -1,0 +1,117 @@
+{
+  "audit": "PASS",
+  "scope": "integration pilot only; matched batched protocol (not continuous-stream SOTA benchmark)",
+  "rows": 160,
+  "cases": 32,
+  "exact": 140,
+  "refusals": 20,
+  "wrong": 0,
+  "budget_violations": 0,
+  "methods": {
+    "e06_hybrid": {
+      "exact": 28,
+      "refused": 4,
+      "wrong": 0,
+      "median_bytes": 23676.5,
+      "median_ms": 309.9628499996925,
+      "comparisons": {
+        "e06_hybrid": {
+          "matched_damaged_unblocked": 20,
+          "median_paired_byte_ratio": 1.0,
+          "median_paired_speed_ratio": 1.0,
+          "both_improved": 0
+        },
+        "official_batched": {
+          "matched_damaged_unblocked": 20,
+          "median_paired_byte_ratio": 0.8580095948263535,
+          "median_paired_speed_ratio": 0.8140304064962561,
+          "both_improved": 0
+        }
+      }
+    },
+    "manifest": {
+      "exact": 28,
+      "refused": 4,
+      "wrong": 0,
+      "median_bytes": 130730.0,
+      "median_ms": 291.3421499999913,
+      "comparisons": {
+        "e06_hybrid": {
+          "matched_damaged_unblocked": 20,
+          "median_paired_byte_ratio": 0.5042909249069584,
+          "median_paired_speed_ratio": 1.2356769307724538,
+          "both_improved": 5
+        },
+        "official_batched": {
+          "matched_damaged_unblocked": 20,
+          "median_paired_byte_ratio": 0.2941501872932615,
+          "median_paired_speed_ratio": 1.032569034909875,
+          "both_improved": 0
+        }
+      }
+    },
+    "adaptive_rebuild": {
+      "exact": 28,
+      "refused": 4,
+      "wrong": 0,
+      "median_bytes": 9568.0,
+      "median_ms": 329.8626499999955,
+      "comparisons": {
+        "e06_hybrid": {
+          "matched_damaged_unblocked": 20,
+          "median_paired_byte_ratio": 1.1359236670272002,
+          "median_paired_speed_ratio": 0.9025110048894169,
+          "both_improved": 0
+        },
+        "official_batched": {
+          "matched_damaged_unblocked": 20,
+          "median_paired_byte_ratio": 1.0194455622363563,
+          "median_paired_speed_ratio": 0.7598878115350923,
+          "both_improved": 3
+        }
+      }
+    },
+    "official_batched": {
+      "exact": 28,
+      "refused": 4,
+      "wrong": 0,
+      "median_bytes": 10532.5,
+      "median_ms": 296.9476499999928,
+      "comparisons": {
+        "e06_hybrid": {
+          "matched_damaged_unblocked": 20,
+          "median_paired_byte_ratio": 1.1727521882029284,
+          "median_paired_speed_ratio": 1.2284612192277886,
+          "both_improved": 10
+        },
+        "official_batched": {
+          "matched_damaged_unblocked": 20,
+          "median_paired_byte_ratio": 1.0,
+          "median_paired_speed_ratio": 1.0,
+          "both_improved": 0
+        }
+      }
+    },
+    "official_budget": {
+      "exact": 28,
+      "refused": 4,
+      "wrong": 0,
+      "median_bytes": 10531.5,
+      "median_ms": 317.2980000001644,
+      "comparisons": {
+        "e06_hybrid": {
+          "matched_damaged_unblocked": 20,
+          "median_paired_byte_ratio": 1.172888695072204,
+          "median_paired_speed_ratio": 1.2605867293478914,
+          "both_improved": 10
+        },
+        "official_batched": {
+          "matched_damaged_unblocked": 20,
+          "median_paired_byte_ratio": 1.0000542110605464,
+          "median_paired_speed_ratio": 0.9621632382155116,
+          "both_improved": 6
+        }
+      }
+    }
+  }
+}

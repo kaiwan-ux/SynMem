@@ -1,0 +1,207 @@
+$ cmake -S F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\native_minisketch -B F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\mini_build -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release
+
+Configure summary
+=================
+Library type .......................... Shared
+Build options:
+  field sizes  ........................ All
+  clmul fields ........................ Enabled
+  clz implementation .................. Compiler builtin
+Optional binaries:
+  benchmark ........................... OFF
+  tests ............................... ON
+
+Cross compiling ....................... FALSE
+C++ compiler .......................... GNU 15.2.0, C:/msys64/ucrt64/bin/g++.exe
+CMAKE_BUILD_TYPE ...................... Release
+CXXFLAGS .............................. -O3 -DNDEBUG -std=c++11 -fvisibility=hidden -Wall -Wundef
+
+NOTE: The summary above may not exactly match the final applied build flags
+      if any additional CMAKE_* or environment variables have been modified.
+      To see the exact flags applied, build with the --verbose option.
+
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/mini_build
+
+$ cmake --build F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\mini_build --config Release --parallel 2
+[1/40] Building CXX object src/CMakeFiles/minisketch.dir/minisketch.cpp.obj
+[2/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_1byte.cpp.obj
+[3/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_2bytes.cpp.obj
+[4/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_3bytes.cpp.obj
+[5/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_4bytes.cpp.obj
+[6/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_5bytes.cpp.obj
+[7/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_6bytes.cpp.obj
+[8/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_7bytes.cpp.obj
+[9/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/generic_8bytes.cpp.obj
+[10/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_1byte.cpp.obj
+[11/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_2bytes.cpp.obj
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_2bytes.cpp:12:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr8(I) [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = short unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = short unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:114:71: warning: 'this' pointer is null [-Wnonnull]
+  114 |     static inline constexpr I Sqr8(I a) { return SQR8->template Map<O>(a); }
+      |                                                  ~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:14:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<short unsigned int, 11>; int P = 0; I = short unsigned int; int N = 6; int ...X = {5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr16(I) [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = short unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = short unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:115:73: warning: 'this' pointer is null [-Wnonnull]
+  115 |     static inline constexpr I Sqr16(I a) { return SQR16->template Map<O>(a); }
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<short unsigned int, 11>; int P = 0; I = short unsigned int; int N = 6; int ...X = {5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+[12/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_3bytes.cpp.obj
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_3bytes.cpp:12:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr16(I) [with I = unsigned int; int B = 23; I MOD = 33; I (* MUL)(I, I) = {anonymous}::MulTrinomial<unsigned int, 23, 5>; F = RecLinTrans<unsigned int, 6, 6, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_23); const F* SQR2 = (& {anonymous}::SQR2_TABLE_23); const F* SQR4 = (& {anonymous}::SQR4_TABLE_23); const F* SQR8 = (& {anonymous}::SQR8_TABLE_23); const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_23); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = unsigned int; int B = 23; I MOD = 33; I (* MUL)(I, I) = {anonymous}::MulTrinomial<unsigned int, 23, 5>; F = RecLinTrans<unsigned int, 6, 6, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_23); const F* SQR2 = (& {anonymous}::SQR2_TABLE_23); const F* SQR4 = (& {anonymous}::SQR4_TABLE_23); const F* SQR8 = (& {anonymous}::SQR8_TABLE_23); const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_23); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<unsigned int, 23, 33, {anonymous}::MulTrinomial<unsigned int, 23, 5>, RecLinTrans<unsigned int, 6, 6, 6, 5>, (& {anonymous}::SQR_TABLE_23), (& {anonymous}::SQR2_TABLE_23), (& {anonymous}::SQR4_TABLE_23), (& {anonymous}::SQR8_TABLE_23), 0, (& {anonymous}::QRT_TABLE_23), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<unsigned int, 23, 33, {anonymous}::MulTrinomial<unsigned int, 23, 5>, RecLinTrans<unsigned int, 6, 6, 6, 5>, (& {anonymous}::SQR_TABLE_23), (& {anonymous}::SQR2_TABLE_23), (& {anonymous}::SQR4_TABLE_23), (& {anonymous}::SQR8_TABLE_23), 0, (& {anonymous}::QRT_TABLE_23), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:115:73: warning: 'this' pointer is null [-Wnonnull]
+  115 |     static inline constexpr I Sqr16(I a) { return SQR16->template Map<O>(a); }
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:14:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<unsigned int, 23>; int P = 0; I = unsigned int; int N = 6; int ...X = {6, 6, 5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+[13/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_4bytes.cpp.obj
+[14/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_5bytes.cpp.obj
+[15/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_6bytes.cpp.obj
+[16/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_7bytes.cpp.obj
+[17/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/minisketch.cpp.obj
+[18/40] Building CXX object src/CMakeFiles/minisketch.dir/fields/clmul_8bytes.cpp.obj
+[19/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_1byte.cpp.obj
+[20/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_2bytes.cpp.obj
+[21/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_3bytes.cpp.obj
+[22/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_4bytes.cpp.obj
+[23/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_5bytes.cpp.obj
+[24/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_6bytes.cpp.obj
+[25/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_7bytes.cpp.obj
+[26/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_1byte.cpp.obj
+[27/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/generic_8bytes.cpp.obj
+[28/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_2bytes.cpp.obj
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_2bytes.cpp:12:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr8(I) [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = short unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = short unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:114:71: warning: 'this' pointer is null [-Wnonnull]
+  114 |     static inline constexpr I Sqr8(I a) { return SQR8->template Map<O>(a); }
+      |                                                  ~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:14:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<short unsigned int, 11>; int P = 0; I = short unsigned int; int N = 6; int ...X = {5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr16(I) [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = short unsigned int; int B = 11; I MOD = 5; I (* MUL)(I, I) = {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>; F = RecLinTrans<short unsigned int, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_11); const F* SQR2 = (& {anonymous}::SQR2_TABLE_11); const F* SQR4 = (& {anonymous}::SQR4_TABLE_11); const F* SQR8 = 0; const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_11); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = short unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = short unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<short unsigned int, 11, 5, {anonymous}::MulWithClMulReduce<short unsigned int, 11, 5>, RecLinTrans<short unsigned int, 6, 5>, (& {anonymous}::SQR_TABLE_11), (& {anonymous}::SQR2_TABLE_11), (& {anonymous}::SQR4_TABLE_11), 0, 0, (& {anonymous}::QRT_TABLE_11), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:115:73: warning: 'this' pointer is null [-Wnonnull]
+  115 |     static inline constexpr I Sqr16(I a) { return SQR16->template Map<O>(a); }
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<short unsigned int, 11>; int P = 0; I = short unsigned int; int N = 6; int ...X = {5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+[29/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_3bytes.cpp.obj
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_3bytes.cpp:12:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h: In instantiation of 'static constexpr I {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Sqr16(I) [with I = unsigned int; int B = 23; I MOD = 33; I (* MUL)(I, I) = {anonymous}::MulTrinomial<unsigned int, 23, 5>; F = RecLinTrans<unsigned int, 6, 6, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_23); const F* SQR2 = (& {anonymous}::SQR2_TABLE_23); const F* SQR4 = (& {anonymous}::SQR4_TABLE_23); const F* SQR8 = (& {anonymous}::SQR8_TABLE_23); const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_23); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS)]':
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:141:46:   required from '{anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Elem {anonymous}::GenField<I, B, MOD, MUL, F, SQR, SQR2, SQR4, SQR8, SQR16, QRT, T, LOAD, SAVE>::Inv(Elem) const [with I = unsigned int; int B = 23; I MOD = 33; I (* MUL)(I, I) = {anonymous}::MulTrinomial<unsigned int, 23, 5>; F = RecLinTrans<unsigned int, 6, 6, 6, 5>; const F* SQR = (& {anonymous}::SQR_TABLE_23); const F* SQR2 = (& {anonymous}::SQR2_TABLE_23); const F* SQR4 = (& {anonymous}::SQR4_TABLE_23); const F* SQR8 = (& {anonymous}::SQR8_TABLE_23); const F* SQR16 = 0; const F* QRT = (& {anonymous}::QRT_TABLE_23); T = IdTrans; const T* LOAD = (& ID_TRANS); const T* SAVE = (& ID_TRANS); Elem = unsigned int]'
+  141 |     inline Elem Inv(Elem val) const { return InvLadder<I, O, B, MUL, Sqr1, Sqr2, Sqr4, Sqr8, Sqr16>(val); }
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:303:34:   required from 'std::vector<typename F::Elem> BerlekampMassey(const std::vector<typename F::Elem>&, size_t, const F&) [with F = {anonymous}::GenField<unsigned int, 23, 33, {anonymous}::MulTrinomial<unsigned int, 23, 5>, RecLinTrans<unsigned int, 6, 6, 6, 5>, (& {anonymous}::SQR_TABLE_23), (& {anonymous}::SQR2_TABLE_23), (& {anonymous}::SQR4_TABLE_23), (& {anonymous}::SQR8_TABLE_23), 0, (& {anonymous}::QRT_TABLE_23), IdTrans, (& ID_TRANS), (& ID_TRANS)>; typename F::Elem = unsigned int; size_t = long long unsigned int]'
+  303 |                 b_inv = field.Inv(b);
+      |                         ~~~~~~~~~^~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:398:36:   required from 'int SketchImpl<F>::Decode(int, uint64_t*) const [with F = {anonymous}::GenField<unsigned int, 23, 33, {anonymous}::MulTrinomial<unsigned int, 23, 5>, RecLinTrans<unsigned int, 6, 6, 6, 5>, (& {anonymous}::SQR_TABLE_23), (& {anonymous}::SQR2_TABLE_23), (& {anonymous}::SQR4_TABLE_23), (& {anonymous}::SQR8_TABLE_23), 0, (& {anonymous}::QRT_TABLE_23), IdTrans, (& ID_TRANS), (& ID_TRANS)>; uint64_t = long long unsigned int]'
+  398 |         auto poly = BerlekampMassey(all_syndromes, max_count, m_field);
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/sketch_impl.h:395:9:   required from here
+  395 |     int Decode(int max_count, uint64_t* out) const override
+      |         ^~~~~~
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:115:73: warning: 'this' pointer is null [-Wnonnull]
+  115 |     static inline constexpr I Sqr16(I a) { return SQR16->template Map<O>(a); }
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/fields/clmul_common_impl.h:14:
+F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/native_minisketch/src/lintrans.h:134:24: note: in a call to non-static member function 'constexpr I RecLinTrans<I, N, X ...>::Map(I) const [with O = BitsInt<unsigned int, 23>; int P = 0; I = unsigned int; int N = 6; int ...X = {6, 6, 5}]'
+  134 |     inline I constexpr Map(I a) const { return trans.template Map<O, P>(a) ^ rec.template Map<O, P + N>(a); }
+      |                        ^~~
+[30/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_4bytes.cpp.obj
+[31/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_5bytes.cpp.obj
+[32/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_6bytes.cpp.obj
+[33/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_7bytes.cpp.obj
+[34/40] Linking CXX shared library bin\libminisketch.dll
+[35/40] Building CXX object src/CMakeFiles/test-noverify.dir/test.cpp.obj
+[36/40] Building CXX object src/CMakeFiles/test-verify.dir/test.cpp.obj
+[37/40] Linking CXX executable bin\test-noverify.exe
+[38/40] Building CXX object src/CMakeFiles/minisketch_verify.dir/fields/clmul_8bytes.cpp.obj
+[39/40] Linking CXX shared library bin\libminisketch_verify.dll
+[40/40] Linking CXX executable bin\test-verify.exe
+
+$ ctest --test-dir F:\continummm\SynMem-Experiment-09-Slot-Recovery\SynMem_09\mini_build -C Release --output-on-failure --no-tests=error
+Internal ctest changing into directory: F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/mini_build
+Test project F:/continummm/SynMem-Experiment-09-Slot-Recovery/SynMem_09/mini_build
+    Start 1: minisketch_test_noverify
+1/2 Test #1: minisketch_test_noverify .........   Passed   20.91 sec
+    Start 2: minisketch_test_verify
+2/2 Test #2: minisketch_test_verify ...........   Passed   17.73 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  38.66 sec
+
+$ cmake --version
+cmake version 3.31.10
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+

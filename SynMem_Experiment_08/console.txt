@@ -1,0 +1,227 @@
+
+> ('-m', 'unittest', 'discover', '-s', 'tests', '-v')
+test_ablation (test_e08.TestE08.test_ablation) ... ok
+test_merkle_over_tcp (test_e08.TestE08.test_merkle_over_tcp) ... ok
+test_merkle_tree_updates (test_e08.TestE08.test_merkle_tree_updates) ... ok
+test_original_policy_parity (test_e08.TestE08.test_original_policy_parity) ... ok
+test_plan (test_e08.TestE08.test_plan) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.576s
+
+OK
+
+> ('prepare.py',)
+go mod download
+
+go mod verify
+all modules verified
+
+go test ./...
+ok  	github.com/yangl1996/riblt	(cached)
+ok  	github.com/yangl1996/riblt/cmd/synmembridge	(cached)
+
+go build -trimpath -o F:\continummm\SynMem-Experiment-08-Strong-Baselines\SynMem_Experiment_08\bin\synmembridge.exe ./cmd/synmembridge
+
+go version -m F:\continummm\SynMem-Experiment-08-Strong-Baselines\SynMem_Experiment_08\bin\synmembridge.exe
+F:\continummm\SynMem-Experiment-08-Strong-Baselines\SynMem_Experiment_08\bin\synmembridge.exe: go1.27.1
+	path	github.com/yangl1996/riblt/cmd/synmembridge
+	mod	github.com/yangl1996/riblt	(devel)	
+	dep	github.com/dchest/siphash	v1.2.3	h1:QXwFc8cFOR2dSa/gE6o/HokBMWtLUaNDVd+22aKHeEA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,gotestjsonbuildtext=1,httpcookiemaxnum=0,httplaxcontentlength=1,httpmuxgo121=1,httpservecontentkeepheaders=1,multipathtcp=0,randseednop=0,rsa1024min=0,tlsmlkem=0,tlssecpmlkem=0,tlssha1=1,tracebacklabels=0,updatemaxprocs=0,urlmaxqueryparams=0,urlstrictcolons=0,winreadlinkvolume=0,winsymlink=0,x509negativeserial=1,x509rsacrt=0,x509sha256skid=0,x509sslcertoverrideplatform=0,x509usepolicies=0
+	build	CGO_ENABLED=1
+	build	GOARCH=amd64
+	build	GOOS=windows
+	build	GOAMD64=v1
+
+Official upstream tests and bridge conformance: PASS
+
+> ('prepare_minisketch.py',)
++ git remote get-url origin
+https://github.com/bitcoin-core/minisketch.git
+
++ git status --porcelain
+
++ git rev-parse HEAD
+d44dca4e3f64a8db6335e444fdbb6da2d15a028b
+
++ cmake -S F:\continummm\SynMem-Experiment-08-Strong-Baselines\SynMem_Experiment_08\native_minisketch -B F:\continummm\SynMem-Experiment-08-Strong-Baselines\SynMem_Experiment_08\mini_build -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release
+
+Configure summary
+=================
+Library type .......................... Shared
+Build options:
+  field sizes  ........................ All
+  clmul fields ........................ Enabled
+  clz implementation .................. Compiler builtin
+Optional binaries:
+  benchmark ........................... OFF
+  tests ............................... ON
+
+Cross compiling ....................... FALSE
+C++ compiler .......................... GNU 15.2.0, C:/msys64/ucrt64/bin/g++.exe
+CMAKE_BUILD_TYPE ...................... Release
+CXXFLAGS .............................. -O3 -DNDEBUG -std=c++11 -fvisibility=hidden -Wall -Wundef
+
+NOTE: The summary above may not exactly match the final applied build flags
+      if any additional CMAKE_* or environment variables have been modified.
+      To see the exact flags applied, build with the --verbose option.
+
+-- Configuring done (0.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: F:/continummm/SynMem-Experiment-08-Strong-Baselines/SynMem_Experiment_08/mini_build
+
++ cmake --build F:\continummm\SynMem-Experiment-08-Strong-Baselines\SynMem_Experiment_08\mini_build --config Release --parallel 2
+ninja: no work to do.
+
++ ctest --test-dir F:\continummm\SynMem-Experiment-08-Strong-Baselines\SynMem_Experiment_08\mini_build -C Release --output-on-failure --no-tests=error
+Internal ctest changing into directory: F:/continummm/SynMem-Experiment-08-Strong-Baselines/SynMem_Experiment_08/mini_build
+Test project F:/continummm/SynMem-Experiment-08-Strong-Baselines/SynMem_Experiment_08/mini_build
+    Start 1: minisketch_test_noverify
+1/2 Test #1: minisketch_test_noverify .........   Passed   26.38 sec
+    Start 2: minisketch_test_verify
+2/2 Test #2: minisketch_test_verify ...........   Passed   22.24 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  48.63 sec
+
++ git archive --format=zip --output=F:\continummm\SynMem-Experiment-08-Strong-Baselines\SynMem_Experiment_08\bin\minisketch_source.zip d44dca4e3f64a8db6335e444fdbb6da2d15a028b
+
++ cmake --version
+cmake version 3.31.10
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+Native minisketch ready: F:\continummm\SynMem-Experiment-08-Strong-Baselines\SynMem_Experiment_08\mini_build\bin\libminisketch.dll
+
+> ('study.py', '--out', 'F:\\continummm\\SynMem-Experiment-08-Strong-Baselines\\SynMem_Experiment_08\\results\\e08_20261223_133814_110316')
+10/1326 N=1000 delete d=2 RTT=0 100 Mbps
+20/1326 N=1000 delete d=2 RTT=0 100 Mbps
+30/1326 N=1000 delete d=2 RTT=0 100 Mbps
+40/1326 N=1000 delete d=2 RTT=40 100 Mbps
+50/1326 N=1000 delete d=2 RTT=40 100 Mbps
+60/1326 N=1000 delete d=2 RTT=40 100 Mbps
+70/1326 N=1000 delete d=20 RTT=0 100 Mbps
+80/1326 N=1000 delete d=20 RTT=0 100 Mbps
+90/1326 N=1000 delete d=20 RTT=0 100 Mbps
+100/1326 N=1000 delete d=20 RTT=40 100 Mbps
+110/1326 N=1000 delete d=20 RTT=40 100 Mbps
+120/1326 N=1000 delete d=20 RTT=40 100 Mbps
+130/1326 N=1000 stale d=2 RTT=0 100 Mbps
+140/1326 N=1000 stale d=2 RTT=0 100 Mbps
+150/1326 N=1000 stale d=2 RTT=0 100 Mbps
+160/1326 N=1000 stale d=2 RTT=40 100 Mbps
+170/1326 N=1000 stale d=2 RTT=40 100 Mbps
+180/1326 N=1000 stale d=2 RTT=40 100 Mbps
+190/1326 N=1000 stale d=20 RTT=0 100 Mbps
+200/1326 N=1000 stale d=20 RTT=0 100 Mbps
+210/1326 N=1000 stale d=20 RTT=0 100 Mbps
+220/1326 N=1000 stale d=20 RTT=40 100 Mbps
+230/1326 N=1000 stale d=20 RTT=40 100 Mbps
+240/1326 N=1000 stale d=20 RTT=40 100 Mbps
+250/1326 N=1000 delete d=0 RTT=10 100 Mbps
+260/1326 N=1000 delete d=0 RTT=10 100 Mbps
+270/1326 N=1000 delete d=0 RTT=10 100 Mbps
+280/1326 N=1000 delete d=8 RTT=10 100 Mbps
+290/1326 N=1000 delete d=8 RTT=10 100 Mbps
+300/1326 N=1000 delete d=8 RTT=10 100 Mbps
+310/1326 N=1000 extra d=8 RTT=10 100 Mbps
+320/1326 N=1000 extra d=8 RTT=10 100 Mbps
+330/1326 N=1000 extra d=8 RTT=10 100 Mbps
+340/1326 N=1000 body d=8 RTT=10 100 Mbps
+350/1326 N=1000 body d=8 RTT=10 100 Mbps
+360/1326 N=1000 body d=8 RTT=10 100 Mbps
+370/1326 N=1000 mixed d=32 RTT=10 100 Mbps
+380/1326 N=1000 mixed d=32 RTT=10 100 Mbps
+390/1326 N=1000 mixed d=32 RTT=10 100 Mbps
+404/1326 N=10000 delete d=10 RTT=0 100 Mbps
+418/1326 N=10000 delete d=10 RTT=0 100 Mbps
+432/1326 N=10000 delete d=10 RTT=0 100 Mbps
+446/1326 N=10000 delete d=10 RTT=40 100 Mbps
+460/1326 N=10000 delete d=10 RTT=40 100 Mbps
+474/1326 N=10000 delete d=10 RTT=40 100 Mbps
+488/1326 N=10000 delete d=200 RTT=0 100 Mbps
+502/1326 N=10000 delete d=200 RTT=0 100 Mbps
+516/1326 N=10000 delete d=200 RTT=0 100 Mbps
+530/1326 N=10000 delete d=200 RTT=40 100 Mbps
+544/1326 N=10000 delete d=200 RTT=40 100 Mbps
+558/1326 N=10000 delete d=200 RTT=40 100 Mbps
+572/1326 N=10000 stale d=10 RTT=0 100 Mbps
+586/1326 N=10000 stale d=10 RTT=0 100 Mbps
+600/1326 N=10000 stale d=10 RTT=0 100 Mbps
+614/1326 N=10000 stale d=10 RTT=40 100 Mbps
+628/1326 N=10000 stale d=10 RTT=40 100 Mbps
+642/1326 N=10000 stale d=10 RTT=40 100 Mbps
+656/1326 N=10000 stale d=200 RTT=0 100 Mbps
+670/1326 N=10000 stale d=200 RTT=0 100 Mbps
+684/1326 N=10000 stale d=200 RTT=0 100 Mbps
+698/1326 N=10000 stale d=200 RTT=40 100 Mbps
+712/1326 N=10000 stale d=200 RTT=40 100 Mbps
+726/1326 N=10000 stale d=200 RTT=40 100 Mbps
+736/1326 N=10000 delete d=0 RTT=10 100 Mbps
+746/1326 N=10000 delete d=0 RTT=10 100 Mbps
+756/1326 N=10000 delete d=0 RTT=10 100 Mbps
+766/1326 N=10000 delete d=8 RTT=10 100 Mbps
+776/1326 N=10000 delete d=8 RTT=10 100 Mbps
+786/1326 N=10000 delete d=8 RTT=10 100 Mbps
+796/1326 N=10000 extra d=8 RTT=10 100 Mbps
+806/1326 N=10000 extra d=8 RTT=10 100 Mbps
+816/1326 N=10000 extra d=8 RTT=10 100 Mbps
+826/1326 N=10000 body d=8 RTT=10 100 Mbps
+836/1326 N=10000 body d=8 RTT=10 100 Mbps
+846/1326 N=10000 body d=8 RTT=10 100 Mbps
+856/1326 N=10000 mixed d=32 RTT=10 100 Mbps
+866/1326 N=10000 mixed d=32 RTT=10 100 Mbps
+876/1326 N=10000 mixed d=32 RTT=10 100 Mbps
+886/1326 N=10000 stale d=200 RTT=40 10 Mbps
+896/1326 N=10000 stale d=200 RTT=40 10 Mbps
+906/1326 N=10000 stale d=200 RTT=40 10 Mbps
+916/1326 N=10000 stale d=200 RTT=40 1000 Mbps
+926/1326 N=10000 stale d=200 RTT=40 1000 Mbps
+936/1326 N=10000 stale d=200 RTT=40 1000 Mbps
+946/1326 N=100000 delete d=100 RTT=0 100 Mbps
+956/1326 N=100000 delete d=100 RTT=0 100 Mbps
+966/1326 N=100000 delete d=100 RTT=0 100 Mbps
+976/1326 N=100000 delete d=100 RTT=40 100 Mbps
+986/1326 N=100000 delete d=100 RTT=40 100 Mbps
+996/1326 N=100000 delete d=100 RTT=40 100 Mbps
+1006/1326 N=100000 delete d=2000 RTT=0 100 Mbps
+1016/1326 N=100000 delete d=2000 RTT=0 100 Mbps
+1026/1326 N=100000 delete d=2000 RTT=0 100 Mbps
+1036/1326 N=100000 delete d=2000 RTT=40 100 Mbps
+1046/1326 N=100000 delete d=2000 RTT=40 100 Mbps
+1056/1326 N=100000 delete d=2000 RTT=40 100 Mbps
+1066/1326 N=100000 stale d=100 RTT=0 100 Mbps
+1076/1326 N=100000 stale d=100 RTT=0 100 Mbps
+1086/1326 N=100000 stale d=100 RTT=0 100 Mbps
+1096/1326 N=100000 stale d=100 RTT=40 100 Mbps
+1106/1326 N=100000 stale d=100 RTT=40 100 Mbps
+1116/1326 N=100000 stale d=100 RTT=40 100 Mbps
+1126/1326 N=100000 stale d=2000 RTT=0 100 Mbps
+1136/1326 N=100000 stale d=2000 RTT=0 100 Mbps
+1146/1326 N=100000 stale d=2000 RTT=0 100 Mbps
+1156/1326 N=100000 stale d=2000 RTT=40 100 Mbps
+1166/1326 N=100000 stale d=2000 RTT=40 100 Mbps
+1176/1326 N=100000 stale d=2000 RTT=40 100 Mbps
+1186/1326 N=100000 delete d=0 RTT=10 100 Mbps
+1196/1326 N=100000 delete d=0 RTT=10 100 Mbps
+1206/1326 N=100000 delete d=0 RTT=10 100 Mbps
+1216/1326 N=100000 delete d=8 RTT=10 100 Mbps
+1226/1326 N=100000 delete d=8 RTT=10 100 Mbps
+1236/1326 N=100000 delete d=8 RTT=10 100 Mbps
+1246/1326 N=100000 extra d=8 RTT=10 100 Mbps
+1256/1326 N=100000 extra d=8 RTT=10 100 Mbps
+1266/1326 N=100000 extra d=8 RTT=10 100 Mbps
+1276/1326 N=100000 body d=8 RTT=10 100 Mbps
+1286/1326 N=100000 body d=8 RTT=10 100 Mbps
+1296/1326 N=100000 body d=8 RTT=10 100 Mbps
+1306/1326 N=100000 mixed d=32 RTT=10 100 Mbps
+1316/1326 N=100000 mixed d=32 RTT=10 100 Mbps
+1326/1326 N=100000 mixed d=32 RTT=10 100 Mbps
+
+> ('audit_report.py', 'F:\\continummm\\SynMem-Experiment-08-Strong-Baselines\\SynMem_Experiment_08\\results\\e08_20261223_133814_110316')
+Audit PASS: FULL 1326 rows

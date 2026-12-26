@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "mode": "FULL",
+  "recovery_rows": 1326,
+  "ablation_rows": 162,
+  "write_rows": 216,
+  "native": true
+}

@@ -1,0 +1,11 @@
+test_fake_adapter_difference (test_adapter.Tests.test_fake_adapter_difference) ... ok
+test_mock_pilot_does_not_pass_official_audit (test_adapter.Tests.test_mock_pilot_does_not_pass_official_audit) ... 5/15 runs, N=100 fault=delete d=8 RTT=0
+10/15 runs, N=100 fault=delete d=8 RTT=0
+15/15 runs, N=100 fault=extra d=8 RTT=0
+ok
+test_tcp_official_path_mock (test_adapter.Tests.test_tcp_official_path_mock) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.246s
+
+OK

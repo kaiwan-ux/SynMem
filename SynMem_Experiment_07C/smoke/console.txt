@@ -1,0 +1,1072 @@
+
+> ('-m', 'unittest', 'discover', '-s', 'tests', '-v')
+test_cost_responds_to_network (test_7b.Tests.test_cost_responds_to_network) ... ok
+test_design_coverage (test_7b.Tests.test_design_coverage) ... ok
+test_estimation_clean_and_equal_count (test_7b.Tests.test_estimation_clean_and_equal_count) ... ok
+test_estimator_gap_lower_bound (test_7b.Tests.test_estimator_gap_lower_bound) ... ok
+test_fake_end_to_end_and_audit_rejection (test_7b.Tests.test_fake_end_to_end_and_audit_rejection) ... Planned 8 cases / 72 executions
+9/72 N=100 delete d=10 RTT=0 bw=1000
+18/72 N=100 delete d=50 RTT=0 bw=1000
+27/72 N=100 stale d=10 RTT=0 bw=1000
+36/72 N=100 stale d=50 RTT=0 bw=1000
+45/72 N=100 delete d=0 RTT=0 bw=1000
+54/72 N=100 delete d=8 RTT=0 bw=1000
+63/72 N=100 extra d=8 RTT=0 bw=1000
+72/72 N=100 body d=8 RTT=0 bw=1000
+ok
+test_conditional_activation (test_7c.Tests.test_conditional_activation) ... ok
+test_coverage (test_7c.Tests.test_coverage) ... ok
+test_mixed (test_7c.Tests.test_mixed) ... ok
+test_mock_benchmark_audit (test_7c.Tests.test_mock_benchmark_audit) ... Planned 10 cases / 90 executions
+9/90 N=200 delete d=20 RTT=0 bw=1000
+18/90 N=200 delete d=100 RTT=0 bw=1000
+27/90 N=200 stale d=20 RTT=0 bw=1000
+36/90 N=200 stale d=100 RTT=0 bw=1000
+45/90 N=200 mixed d=20 RTT=0 bw=1000
+54/90 N=200 mixed d=100 RTT=0 bw=1000
+63/90 N=200 delete d=0 RTT=0 bw=1000
+72/90 N=200 delete d=8 RTT=0 bw=1000
+81/90 N=200 extra d=8 RTT=0 bw=1000
+90/90 N=200 body d=8 RTT=0 bw=1000
+ok
+test_fake_adapter_difference (test_adapter.Tests.test_fake_adapter_difference) ... ok
+test_mock_pilot_does_not_pass_official_audit (test_adapter.Tests.test_mock_pilot_does_not_pass_official_audit) ... 5/15 runs, N=100 fault=delete d=8 RTT=0
+10/15 runs, N=100 fault=delete d=8 RTT=0
+15/15 runs, N=100 fault=extra d=8 RTT=0
+ok
+test_tcp_official_path_mock (test_adapter.Tests.test_tcp_official_path_mock) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.137s
+
+OK
+
+> ('prepare.py',)
+go mod download
+
+go mod verify
+all modules verified
+
+go test ./...
+ok  	github.com/yangl1996/riblt	7.602s
+ok  	github.com/yangl1996/riblt/cmd/synmembridge	0.458s
+
+go build -trimpath -o F:\continummm\SynMem-Experiment-07C-Selective-Recovery\SynMem_Experiment_07C\bin\synmembridge.exe ./cmd/synmembridge
+
+go version -m F:\continummm\SynMem-Experiment-07C-Selective-Recovery\SynMem_Experiment_07C\bin\synmembridge.exe
+F:\continummm\SynMem-Experiment-07C-Selective-Recovery\SynMem_Experiment_07C\bin\synmembridge.exe: go1.27.1
+	path	github.com/yangl1996/riblt/cmd/synmembridge
+	mod	github.com/yangl1996/riblt	(devel)	
+	dep	github.com/dchest/siphash	v1.2.3	h1:QXwFc8cFOR2dSa/gE6o/HokBMWtLUaNDVd+22aKHeEA=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,gotestjsonbuildtext=1,httpcookiemaxnum=0,httplaxcontentlength=1,httpmuxgo121=1,httpservecontentkeepheaders=1,multipathtcp=0,randseednop=0,rsa1024min=0,tlsmlkem=0,tlssecpmlkem=0,tlssha1=1,tracebacklabels=0,updatemaxprocs=0,urlmaxqueryparams=0,urlstrictcolons=0,winreadlinkvolume=0,winsymlink=0,x509negativeserial=1,x509rsacrt=0,x509sha256skid=0,x509sslcertoverrideplatform=0,x509usepolicies=0
+	build	CGO_ENABLED=1
+	build	GOARCH=amd64
+	build	GOOS=windows
+	build	GOAMD64=v1
+
+Official upstream tests and bridge conformance: PASS
+
+> ('run_7c.py', '--out', 'F:\\continummm\\SynMem-Experiment-07C-Selective-Recovery\\SynMem_Experiment_07C\\results\\e07c_20261222_154558_699012', '--smoke')
+Planned 10 cases / 90 executions
+9/90 N=200 delete d=20 RTT=0 bw=1000
+18/90 N=200 delete d=100 RTT=0 bw=1000
+27/90 N=200 stale d=20 RTT=0 bw=1000
+36/90 N=200 stale d=100 RTT=0 bw=1000
+45/90 N=200 mixed d=20 RTT=0 bw=1000
+54/90 N=200 mixed d=100 RTT=0 bw=1000
+63/90 N=200 delete d=0 RTT=5 bw=500
+72/90 N=200 delete d=32 RTT=5 bw=500
+81/90 N=200 extra d=32 RTT=5 bw=500
+90/90 N=200 body d=32 RTT=5 bw=500
+
+> ('audit_7c.py', 'F:\\continummm\\SynMem-Experiment-07C-Selective-Recovery\\SynMem_Experiment_07C\\results\\e07c_20261222_154558_699012')
+{
+  "audit": "PASS",
+  "scope": "SMOKE ONLY; not evaluation",
+  "rows": 90,
+  "cases": 10,
+  "primary": 6,
+  "outcomes": {
+    "exact": 81,
+    "refused": 9
+  },
+  "methods": {
+    "e06_hybrid": {
+      "outcomes": {
+        "exact": 9,
+        "refused": 1
+      },
+      "paths": {
+        "sparse": 5,
+        "manifest_fallback": 4,
+        "already_exact": 1
+      },
+      "versus": {
+        "official_batched": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.8364477990898012,
+          "median_latency_reduction_pct": -0.018008658656087917,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "official_budget": {
+          "n": 6,
+          "median_byte_reduction_pct": -3.2429143724868936,
+          "median_latency_reduction_pct": -13.495418453654807,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 1,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 3
+        },
+        "e06_hybrid": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 0.0,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 0,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 0
+        },
+        "manifest": {
+          "n": 6,
+          "median_byte_reduction_pct": 12.54734643332992,
+          "median_latency_reduction_pct": -11.338743010560282,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 1,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 4
+        },
+        "cap_only": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.993456104344137,
+          "median_latency_reduction_pct": -0.23662740686702932,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "air_7b": {
+          "n": 6,
+          "median_byte_reduction_pct": 16.07422796720058,
+          "median_latency_reduction_pct": -15.022920425145259,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 1,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 4
+        },
+        "deferred_gap": {
+          "n": 6,
+          "median_byte_reduction_pct": -0.42468596276290516,
+          "median_latency_reduction_pct": 1.6936651652248003,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 1
+        },
+        "deferred_full": {
+          "n": 6,
+          "median_byte_reduction_pct": 1.1136233604588042,
+          "median_latency_reduction_pct": 8.978910332018097,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        }
+      }
+    },
+    "manifest": {
+      "outcomes": {
+        "exact": 9,
+        "refused": 1
+      },
+      "paths": {
+        "manifest": 8,
+        "already_exact": 1,
+        "": 1
+      },
+      "versus": {
+        "official_batched": {
+          "n": 6,
+          "median_byte_reduction_pct": -15.737503824110322,
+          "median_latency_reduction_pct": 8.911271085760808,
+          "both_at_least_5pct": 2,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 2
+        },
+        "official_budget": {
+          "n": 6,
+          "median_byte_reduction_pct": -17.196734584158357,
+          "median_latency_reduction_pct": -4.244906371647783,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 3
+        },
+        "e06_hybrid": {
+          "n": 6,
+          "median_byte_reduction_pct": -18.223891325662777,
+          "median_latency_reduction_pct": 10.171437299479912,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 1
+        },
+        "manifest": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 0.0,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 0,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 0
+        },
+        "cap_only": {
+          "n": 6,
+          "median_byte_reduction_pct": -15.238911988911985,
+          "median_latency_reduction_pct": 22.493299459035356,
+          "both_at_least_5pct": 2,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 1
+        },
+        "air_7b": {
+          "n": 6,
+          "median_byte_reduction_pct": 5.243684066752641,
+          "median_latency_reduction_pct": 7.993731537196702,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "deferred_gap": {
+          "n": 6,
+          "median_byte_reduction_pct": -15.238911988911985,
+          "median_latency_reduction_pct": 4.703352888085144,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 1
+        },
+        "deferred_full": {
+          "n": 6,
+          "median_byte_reduction_pct": -15.238911988911985,
+          "median_latency_reduction_pct": 29.977015164365717,
+          "both_at_least_5pct": 2,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 2
+        }
+      }
+    },
+    "official_batched": {
+      "outcomes": {
+        "exact": 9,
+        "refused": 1
+      },
+      "paths": {
+        "progressive": 9,
+        "already_exact": 1
+      },
+      "versus": {
+        "official_batched": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 0.0,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 0,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 0
+        },
+        "official_budget": {
+          "n": 6,
+          "median_byte_reduction_pct": -1.5089693229696444,
+          "median_latency_reduction_pct": -16.850232408814403,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 3
+        },
+        "e06_hybrid": {
+          "n": 6,
+          "median_byte_reduction_pct": -0.8517018541669863,
+          "median_latency_reduction_pct": -0.3801464920083264,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "manifest": {
+          "n": 6,
+          "median_byte_reduction_pct": 11.239332644528089,
+          "median_latency_reduction_pct": -10.246633869680522,
+          "both_at_least_5pct": 2,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 1,
+          "latency_regressions_over_10pct": 3
+        },
+        "cap_only": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.43062303680407865,
+          "median_latency_reduction_pct": 1.3122525025992093,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "air_7b": {
+          "n": 6,
+          "median_byte_reduction_pct": 14.855821321230046,
+          "median_latency_reduction_pct": -3.57812771663939,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 0,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "deferred_gap": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.7459826627382649,
+          "median_latency_reduction_pct": -4.217696389931769,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 3
+        },
+        "deferred_full": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.7459826627382649,
+          "median_latency_reduction_pct": -8.568024742082336,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        }
+      }
+    },
+    "official_budget": {
+      "outcomes": {
+        "exact": 9,
+        "refused": 1
+      },
+      "paths": {
+        "progressive": 3,
+        "manifest": 6,
+        "already_exact": 1
+      },
+      "versus": {
+        "official_batched": {
+          "n": 6,
+          "median_byte_reduction_pct": 1.465371056591902,
+          "median_latency_reduction_pct": 12.75391619588393,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "official_budget": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 0.0,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 0,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 0
+        },
+        "e06_hybrid": {
+          "n": 6,
+          "median_byte_reduction_pct": 3.14073563974393,
+          "median_latency_reduction_pct": 11.648769158266859,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 0
+        },
+        "manifest": {
+          "n": 6,
+          "median_byte_reduction_pct": 12.745339256423627,
+          "median_latency_reduction_pct": 3.003672232118304,
+          "both_at_least_5pct": 2,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "cap_only": {
+          "n": 6,
+          "median_byte_reduction_pct": 2.110411458578998,
+          "median_latency_reduction_pct": 12.408203122269368,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 5,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 1
+        },
+        "air_7b": {
+          "n": 6,
+          "median_byte_reduction_pct": 16.588844790907764,
+          "median_latency_reduction_pct": 3.652783555027095,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "deferred_gap": {
+          "n": 6,
+          "median_byte_reduction_pct": 1.0209048914843866,
+          "median_latency_reduction_pct": 12.043141573873706,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 1
+        },
+        "deferred_full": {
+          "n": 6,
+          "median_byte_reduction_pct": 1.0209048914843866,
+          "median_latency_reduction_pct": 18.97805383380591,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 1
+        }
+      }
+    },
+    "cap_only": {
+      "outcomes": {
+        "exact": 9,
+        "refused": 1
+      },
+      "paths": {
+        "progressive": 9,
+        "already_exact": 1
+      },
+      "versus": {
+        "official_batched": {
+          "n": 6,
+          "median_byte_reduction_pct": -0.43292181897238713,
+          "median_latency_reduction_pct": -2.3040859484400933,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 3
+        },
+        "official_budget": {
+          "n": 6,
+          "median_byte_reduction_pct": -2.1652834801355825,
+          "median_latency_reduction_pct": -14.171192890374918,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 1,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 5
+        },
+        "e06_hybrid": {
+          "n": 6,
+          "median_byte_reduction_pct": -1.0119276728707938,
+          "median_latency_reduction_pct": -0.052950828573883335,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "manifest": {
+          "n": 6,
+          "median_byte_reduction_pct": 10.927021361691802,
+          "median_latency_reduction_pct": -29.31039674830118,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 1,
+          "byte_regressions_over_10pct": 1,
+          "latency_regressions_over_10pct": 4
+        },
+        "cap_only": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 0.0,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 0,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 0
+        },
+        "air_7b": {
+          "n": 6,
+          "median_byte_reduction_pct": 14.561191466688705,
+          "median_latency_reduction_pct": -13.463422555413906,
+          "both_at_least_5pct": 2,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 4
+        },
+        "deferred_gap": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": -3.888255878756275,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 3
+        },
+        "deferred_full": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 3.4842917180255784,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        }
+      }
+    },
+    "air_7b": {
+      "outcomes": {
+        "exact": 9,
+        "refused": 1
+      },
+      "paths": {
+        "manifest": 6,
+        "already_exact": 1,
+        "progressive": 3
+      },
+      "versus": {
+        "official_batched": {
+          "n": 6,
+          "median_byte_reduction_pct": -21.671264250605283,
+          "median_latency_reduction_pct": 3.4474835560207584,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 0
+        },
+        "official_budget": {
+          "n": 6,
+          "median_byte_reduction_pct": -23.434351061830185,
+          "median_latency_reduction_pct": -3.911392642624034,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 2
+        },
+        "e06_hybrid": {
+          "n": 6,
+          "median_byte_reduction_pct": -24.338925733606587,
+          "median_latency_reduction_pct": 12.957556542613546,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 0
+        },
+        "manifest": {
+          "n": 6,
+          "median_byte_reduction_pct": -5.560401062900366,
+          "median_latency_reduction_pct": -9.435345590832611,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 1,
+          "latency_regressions_over_10pct": 3
+        },
+        "cap_only": {
+          "n": 6,
+          "median_byte_reduction_pct": -21.140082390082384,
+          "median_latency_reduction_pct": 11.861330254519032,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 1
+        },
+        "air_7b": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 0.0,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 0,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 0
+        },
+        "deferred_gap": {
+          "n": 6,
+          "median_byte_reduction_pct": -21.255273068730986,
+          "median_latency_reduction_pct": 10.272806869521368,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 1
+        },
+        "deferred_full": {
+          "n": 6,
+          "median_byte_reduction_pct": -21.140082390082384,
+          "median_latency_reduction_pct": 16.382563292359254,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 3,
+          "latency_regressions_over_10pct": 1
+        }
+      }
+    },
+    "deferred_gap": {
+      "outcomes": {
+        "exact": 9,
+        "refused": 1
+      },
+      "paths": {
+        "progressive": 7,
+        "manifest": 2,
+        "already_exact": 1
+      },
+      "versus": {
+        "official_batched": {
+          "n": 6,
+          "median_byte_reduction_pct": -0.7517082510746231,
+          "median_latency_reduction_pct": 3.4426971118292182,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "official_budget": {
+          "n": 6,
+          "median_byte_reduction_pct": -1.0316727166088224,
+          "median_latency_reduction_pct": -13.853071010474437,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 1,
+          "byte_regressions_over_10pct": 1,
+          "latency_regressions_over_10pct": 3
+        },
+        "e06_hybrid": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.42032410619390337,
+          "median_latency_reduction_pct": -1.8051166491964699,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 1
+        },
+        "manifest": {
+          "n": 6,
+          "median_byte_reduction_pct": 10.927021361691802,
+          "median_latency_reduction_pct": -4.991818055957653,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 1,
+          "byte_regressions_over_10pct": 1,
+          "latency_regressions_over_10pct": 2
+        },
+        "cap_only": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 3.1436465842209715,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "air_7b": {
+          "n": 6,
+          "median_byte_reduction_pct": 14.678776835038153,
+          "median_latency_reduction_pct": -11.641672986313733,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 1,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 3
+        },
+        "deferred_gap": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 0.0,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 0,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 0
+        },
+        "deferred_full": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": -8.34106966221495,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 3
+        }
+      }
+    },
+    "deferred_full": {
+      "outcomes": {
+        "exact": 9,
+        "refused": 1
+      },
+      "paths": {
+        "progressive": 7,
+        "manifest": 2,
+        "already_exact": 1
+      },
+      "versus": {
+        "official_batched": {
+          "n": 6,
+          "median_byte_reduction_pct": -0.7517082510746231,
+          "median_latency_reduction_pct": 7.890847575213034,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "official_budget": {
+          "n": 6,
+          "median_byte_reduction_pct": -1.0316727166088224,
+          "median_latency_reduction_pct": -23.437833135357344,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 1,
+          "latency_regressions_over_10pct": 4
+        },
+        "e06_hybrid": {
+          "n": 6,
+          "median_byte_reduction_pct": -1.1371061339099153,
+          "median_latency_reduction_pct": -10.173719612591213,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 3
+        },
+        "manifest": {
+          "n": 6,
+          "median_byte_reduction_pct": 10.927021361691802,
+          "median_latency_reduction_pct": -43.33368812727958,
+          "both_at_least_5pct": 2,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 1,
+          "latency_regressions_over_10pct": 4
+        },
+        "cap_only": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": -3.7923605628183754,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "air_7b": {
+          "n": 6,
+          "median_byte_reduction_pct": 14.561191466688705,
+          "median_latency_reduction_pct": -19.921182253715976,
+          "both_at_least_5pct": 2,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 4
+        },
+        "deferred_gap": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 4.895171484194272,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 3
+        },
+        "deferred_full": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 0.0,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 0,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 0
+        }
+      }
+    },
+    "synmem_7c": {
+      "outcomes": {
+        "exact": 9,
+        "refused": 1
+      },
+      "paths": {
+        "progressive": 7,
+        "manifest": 2,
+        "already_exact": 1
+      },
+      "versus": {
+        "official_batched": {
+          "n": 6,
+          "median_byte_reduction_pct": -0.7517082510746231,
+          "median_latency_reduction_pct": -19.354419403072008,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 4
+        },
+        "official_budget": {
+          "n": 6,
+          "median_byte_reduction_pct": -1.0316727166088224,
+          "median_latency_reduction_pct": -18.571980832215786,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 1,
+          "byte_regressions_over_10pct": 1,
+          "latency_regressions_over_10pct": 4
+        },
+        "e06_hybrid": {
+          "n": 6,
+          "median_byte_reduction_pct": -0.02743708783594645,
+          "median_latency_reduction_pct": 2.75548298619952,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        },
+        "manifest": {
+          "n": 6,
+          "median_byte_reduction_pct": 10.927021361691802,
+          "median_latency_reduction_pct": -25.367074346547767,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 0,
+          "byte_regressions_over_10pct": 1,
+          "latency_regressions_over_10pct": 4
+        },
+        "cap_only": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 3.6881834858238705,
+          "both_at_least_5pct": 1,
+          "latency_at_least_5pct": 3,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 1
+        },
+        "air_7b": {
+          "n": 6,
+          "median_byte_reduction_pct": 14.561191466688705,
+          "median_latency_reduction_pct": -21.166953972707603,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 1,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 4
+        },
+        "deferred_gap": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": -8.203987906654087,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 2,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 3
+        },
+        "deferred_full": {
+          "n": 6,
+          "median_byte_reduction_pct": 0.0,
+          "median_latency_reduction_pct": 11.901648674529252,
+          "both_at_least_5pct": 0,
+          "latency_at_least_5pct": 4,
+          "byte_regressions_over_10pct": 0,
+          "latency_regressions_over_10pct": 2
+        }
+      }
+    }
+  },
+  "feasibility_screen": {
+    "criteria": {
+      "latency": false,
+      "bytes": false,
+      "joint": false,
+      "regressions": false
+    },
+    "union_regressions_over_10pct": 4,
+    "pass_all": null
+  },
+  "subsets": {
+    "stale_mixed": {
+      "e06_hybrid": {
+        "n": 4,
+        "median_byte_reduction_pct": -0.8416368182940337,
+        "median_latency_reduction_pct": 14.742038054499229,
+        "both_at_least_5pct": 1,
+        "latency_at_least_5pct": 3,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 1
+      },
+      "manifest": {
+        "n": 4,
+        "median_byte_reduction_pct": -24.47135220551637,
+        "median_latency_reduction_pct": 23.324099848242664,
+        "both_at_least_5pct": 2,
+        "latency_at_least_5pct": 3,
+        "byte_regressions_over_10pct": 2,
+        "latency_regressions_over_10pct": 1
+      },
+      "official_batched": {
+        "n": 4,
+        "median_byte_reduction_pct": 0.0,
+        "median_latency_reduction_pct": 0.0,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 0,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 0
+      },
+      "official_budget": {
+        "n": 4,
+        "median_byte_reduction_pct": 1.6629650751416314,
+        "median_latency_reduction_pct": 28.749030300673706,
+        "both_at_least_5pct": 1,
+        "latency_at_least_5pct": 3,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 0
+      },
+      "cap_only": {
+        "n": 4,
+        "median_byte_reduction_pct": -0.5423545797384799,
+        "median_latency_reduction_pct": -2.3040859484400933,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 2,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 2
+      },
+      "air_7b": {
+        "n": 4,
+        "median_byte_reduction_pct": -32.32273433109616,
+        "median_latency_reduction_pct": 9.767382057904484,
+        "both_at_least_5pct": 1,
+        "latency_at_least_5pct": 2,
+        "byte_regressions_over_10pct": 2,
+        "latency_regressions_over_10pct": 0
+      },
+      "deferred_gap": {
+        "n": 4,
+        "median_byte_reduction_pct": -1.0131976245644214,
+        "median_latency_reduction_pct": 12.036369040663164,
+        "both_at_least_5pct": 1,
+        "latency_at_least_5pct": 3,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 1
+      },
+      "deferred_full": {
+        "n": 4,
+        "median_byte_reduction_pct": -1.0131976245644214,
+        "median_latency_reduction_pct": 7.890847575213034,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 3,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 1
+      },
+      "synmem_7c": {
+        "n": 4,
+        "median_byte_reduction_pct": -1.0131976245644214,
+        "median_latency_reduction_pct": 5.9137460888878834,
+        "both_at_least_5pct": 1,
+        "latency_at_least_5pct": 2,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 2
+      }
+    },
+    "deletion": {
+      "e06_hybrid": {
+        "n": 2,
+        "median_byte_reduction_pct": 1.771845325671717,
+        "median_latency_reduction_pct": -16.700348284988344,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 0,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 1
+      },
+      "manifest": {
+        "n": 2,
+        "median_byte_reduction_pct": -15.737503824110322,
+        "median_latency_reduction_pct": -28.464278187628267,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 0,
+        "byte_regressions_over_10pct": 1,
+        "latency_regressions_over_10pct": 1
+      },
+      "official_batched": {
+        "n": 2,
+        "median_byte_reduction_pct": 0.0,
+        "median_latency_reduction_pct": 0.0,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 0,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 0
+      },
+      "official_budget": {
+        "n": 2,
+        "median_byte_reduction_pct": 1.460512438844952,
+        "median_latency_reduction_pct": -17.162789662590328,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 0,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 2
+      },
+      "cap_only": {
+        "n": 2,
+        "median_byte_reduction_pct": -0.39256094641733075,
+        "median_latency_reduction_pct": -5.815507081928573,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 1,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 1
+      },
+      "air_7b": {
+        "n": 2,
+        "median_byte_reduction_pct": -21.671264250605283,
+        "median_latency_reduction_pct": 3.4474835560207584,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 0,
+        "byte_regressions_over_10pct": 1,
+        "latency_regressions_over_10pct": 0
+      },
+      "deferred_gap": {
+        "n": 2,
+        "median_byte_reduction_pct": -0.39256094641733075,
+        "median_latency_reduction_pct": -7.754608537785845,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 0,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 1
+      },
+      "deferred_full": {
+        "n": 2,
+        "median_byte_reduction_pct": -0.39256094641733075,
+        "median_latency_reduction_pct": -15.698367310860428,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 1,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 1
+      },
+      "synmem_7c": {
+        "n": 2,
+        "median_byte_reduction_pct": -0.39256094641733075,
+        "median_latency_reduction_pct": -63.009289859411524,
+        "both_at_least_5pct": 0,
+        "latency_at_least_5pct": 0,
+        "byte_regressions_over_10pct": 0,
+        "latency_regressions_over_10pct": 2
+      }
+    }
+  },
+  "specialized_screen": {
+    "criteria": {
+      "stale_mixed_latency": false,
+      "stale_mixed_bytes": false,
+      "stale_mixed_joint": true,
+      "stale_mixed_regressions": false,
+      "deletion_latency": false,
+      "deletion_bytes": true,
+      "deletion_regressions": false
+    },
+    "stale_mixed_union": 2,
+    "deletion_union": 2,
+    "pass_all": null
+  },
+  "activation": {
+    "deferred_gap": {
+      "cases": 6,
+      "activated": 0,
+      "sketch_bytes": 0
+    },
+    "deferred_full": {
+      "cases": 6,
+      "activated": 1,
+      "sketch_bytes": 684
+    },
+    "synmem_7c": {
+      "cases": 6,
+      "activated": 1,
+      "sketch_bytes": 172
+    }
+  }
+}
+
+> ('report_7c.py', 'F:\\continummm\\SynMem-Experiment-07C-Selective-Recovery\\SynMem_Experiment_07C\\results\\e07c_20261222_154558_699012')

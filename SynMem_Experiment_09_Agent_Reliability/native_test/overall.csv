@@ -1,0 +1,5 @@
+method,n,exact_states,wrong_states,success,executed,wrong_actions,memory_refusals,model_no_call,invalid_or_truncated,retrieval_has_target,median_bytes,median_rounds,median_recovery_ms,p95_recovery_ms,median_total_ms,p95_total_ms,median_api_ms,median_persist_ms,median_retrieval_ms
+unchecked,20,4,16,4,16,12,0,4,0,4,0.0,0.0,0.00135,0.0035,26.88545,41.6855,0.02905,5.947150000000001,15.6126
+checked_full,20,16,0,16,16,0,4,0,0,16,72406.0,2.0,92.2838,205.0188,105.65729999999999,242.9303,0.0266,4.37205,6.5436
+checked_rateless,20,16,0,16,16,0,4,0,0,16,1535.0,2.0,82.8657,136.7348,104.87155,173.4711,0.02625,5.86035,4.64705
+synmem_deferred,20,16,0,16,16,0,4,0,0,16,1590.0,2.0,57.6289,169.3444,89.5999,204.1368,0.02805,6.15925,6.0523

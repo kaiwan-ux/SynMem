@@ -68,6 +68,26 @@ Combined source-cluster intervals (descriptive) are [-2.00, 16.16] pp for GPT-OS
 - All 1,566 method runs completed with 1,394 exact returns, 172 safe refusals and zero incorrect releases. Main adaptive-manifest returned 200/220 maps and refused 20, matching adaptive IBLT and manifest batch. Large is separate: 100,000 records with 256-byte values rather than 1,024-byte values.
 - At 100,000 records, 512 deletions, 80 ms added RTT, adaptive-manifest achieved a paired median 99.22% application byte reduction and 1.25x speedup relative to fixed native. Against batched manifest the byte reduction was 89.46% with 0.72x speedup. The full frozen grid retains favorable and unfavorable comparisons. Adaptive IBLT uses rebuilt sketches rather than a streaming rateless protocol.
 
+## E07A–E07C — official codec integration and feasibility
+
+- [E07A official pilot](SynMem_Experiment_07_Official/results/findings.md) completed 160 executions across 32 cases. The five methods each made four required refusals and recovered 28 exact maps. The budget changed the discovery route on two of 20 primary pairs.
+- [E07B cost-aware feasibility](SynMem_Experiment_07B/results/findings.md) completed 720 executions across 80 cases. The candidate failed all four frozen criteria against official batched Rateless IBLT.
+- [E07C deferred selective feasibility](SynMem_Experiment_07C/results/findings.md) completed 1,008 executions across 112 cases. Both frozen feasibility screens failed. All 36 refusals were deliberate and no map was wrongly released.
+
+## E08 — strong baselines
+
+[Findings and evidence](SynMem_Experiment_08/results/findings.md) cover 1,326 recovery executions, including 96 sensitivity runs, 162 candidate-policy ablations, and 216 durable writes. There were 1,218 exact recoveries, 90 required refusals, 18 recoverable refusals, and zero wrong releases. All ten methods recovered all 72 primary cases. The historical hybrid saved traffic against full copy. Official Rateless IBLT, Minisketch and SynMem 7C achieved lower transfer costs in the median matched comparison.
+
+## E09 — slot recovery
+
+[Full results](SynMem_Experiment_09_Slot_Recovery/results/summary.md) cover 3,850 executions across 350 matched cases. The slot candidate recovered all 340 recoverable cases and refused the ten blocked cases. The frozen performance screen failed against six of seven external baselines. The predeclared decision was to stop and retain E01–E08 as the paper’s main evidence for the recovery design.
+
+## E09 — agent reliability
+
+[GPT-OSS 120B](SynMem_Experiment_09_Agent_Reliability/full_gptoss/findings.md) completed 480 trials and 408 model calls. Each checked arm had 96/120 correct actions, 24 integrity refusals and zero wrong actions. Unchecked memory had 24/120 correct actions and 72 wrong actions.
+
+[Qwen 3.8 27B](SynMem_Experiment_09_Agent_Reliability/full_qwen/subset_status.json) completed the balanced 240-trial comparison subset, with 204 model responses. The [matched comparison](SynMem_Experiment_09_Agent_Reliability/model_comparison/comparison_subset_240.md) uses only the corresponding 240 GPT-OSS trials. For both models each checked arm had 48/60 correct actions, 12 integrity refusals and zero wrong actions. Unchecked GPT-OSS and Qwen had 36 and 37 wrong actions, respectively. The first 142 Qwen trials used a 1,024-token completion ceiling and the following 98 used 1,000. Both segments had zero truncations. The subset was frozen after the first Qwen checkpoint and before the remaining subset calls. These are controlled synthetic tasks, with actual SQLite writes within the fictional sandbox.
+
 ## Verification
 
 The artifact manifest records every included evidence file. Deep audits verify frozen configurations, engine hashes, matched inputs, response identities and scoring. Timings depend on hardware, system activity and provider/network behavior. The archived measurements and figures are the research record; fresh measurements are expected to vary.

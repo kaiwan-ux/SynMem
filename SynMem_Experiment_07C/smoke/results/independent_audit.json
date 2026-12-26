@@ -1,0 +1,35 @@
+{
+  "audit": "PASS",
+  "scope": "SMOKE ONLY; not evaluation",
+  "rows": 90,
+  "cases": 10,
+  "primary": 6,
+  "outcomes": {
+    "exact": 81,
+    "refused": 9
+  },
+  "matched_pair_rows_verified": 432,
+  "stratum_rows_verified": 54,
+  "deferred_controller_traces_verified": 30,
+  "primary_trace_csv_rows_verified": 18,
+  "wrong_releases": 0,
+  "budget_violations": 0,
+  "feasibility_criteria": {
+    "latency": false,
+    "bytes": false,
+    "joint": false,
+    "regressions": false
+  },
+  "union_regressions_over_10pct": 4,
+  "feasibility_screen": null,
+  "specialized_criteria": {
+    "stale_mixed_latency": false,
+    "stale_mixed_bytes": false,
+    "stale_mixed_joint": true,
+    "stale_mixed_regressions": false,
+    "deletion_latency": false,
+    "deletion_bytes": true,
+    "deletion_regressions": false
+  },
+  "specialized_screen": null
+}

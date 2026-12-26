@@ -1,0 +1,12 @@
+avoidable,exact,method,refused,wrong
+0,340,adaptive_manifest,10,0
+0,340,manifest_batch,10,0
+0,340,official_batched,10,0
+0,340,synmem_7c,10,0
+0,340,merkle,10,0
+0,340,minisketch,10,0
+10,330,verified_index,20,0
+0,340,residual,10,0
+0,340,repeat,10,0
+0,340,range,10,0
+0,340,flat,10,0

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "run_status": "INCOMPLETE",
+  "verified_trials": 240,
+  "stored_provider_responses": 204,
+  "source_manifest_entries": 38,
+  "checks": [
+    "checkpoint prefix and order",
+    "source and codec hashes",
+    "prompt parity and provider model",
+    "tool receipt and action scoring",
+    "checked state integrity",
+    "aggregate outcome counts",
+    "frame accounting"
+  ],
+  "by_method": {
+    "checked_rateless": {
+      "n": 60,
+      "success": 48,
+      "wrong_actions": 0,
+      "memory_refusals": 12
+    },
+    "synmem_deferred": {
+      "n": 60,
+      "success": 48,
+      "wrong_actions": 0,
+      "memory_refusals": 12
+    },
+    "unchecked": {
+      "n": 60,
+      "success": 12,
+      "wrong_actions": 37,
+      "memory_refusals": 0
+    },
+    "checked_full": {
+      "n": 60,
+      "success": 48,
+      "wrong_actions": 0,
+      "memory_refusals": 12
+    }
+  }
+}

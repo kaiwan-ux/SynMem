@@ -1,0 +1,25 @@
+{
+  "selection": "First 12 scenarios in original fixed order, balanced across tool family and size/RTT. Selected before any new responses. Selection uses no task scores.",
+  "scenario_ids": [
+    "S00",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11"
+  ],
+  "planned_subset_trials": 240,
+  "parent_matrix_trials": 480,
+  "prefix_trials": 142,
+  "prefix_responses": 121,
+  "prefix_sha256": "4b55059a82a5feb1580eac0e09d00558215358457ba081a7071f33b81e50a7bf",
+  "initial_qwen_max_completion_tokens": 1024,
+  "amended_qwen_max_completion_tokens": 1000,
+  "gpt_oss_max_completion_tokens": 1024
+}

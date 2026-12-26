@@ -1,0 +1,16 @@
+{
+ "scope": "official-codec integration pilot, not publication evidence",
+ "records": [1000, 10000],
+ "payload_bytes": 256,
+ "seeds": [311, 397],
+ "scenarios": [
+  ["delete",0,0,false],
+  ["delete",8,0,false],
+  ["delete",128,20,false],
+  ["delete",512,80,false],
+  ["stale",128,80,false],
+  ["body",32,0,false],
+  ["extra",128,0,true],
+  ["delete",32,0,true]
+ ]
+}
