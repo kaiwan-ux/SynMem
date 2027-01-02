@@ -23,3 +23,6 @@ results_reproduction/
 # Required upstream source archives for the native Minisketch reproduction.
 !SynMem_Experiment_08/build/minisketch_source.zip
 !SynMem_Experiment_09_Slot_Recovery/minisketch_source.zip
+
+# E11 raw log restored locally for analysis
+SynMem_Experiment_11_Snapshot_Reuse/full_e11/trials.jsonl

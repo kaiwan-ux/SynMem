@@ -88,6 +88,14 @@ Combined source-cluster intervals (descriptive) are [-2.00, 16.16] pp for GPT-OS
 
 [Qwen 3.8 27B](SynMem_Experiment_09_Agent_Reliability/full_qwen/subset_status.json) completed the balanced 240-trial comparison subset, with 204 model responses. The [matched comparison](SynMem_Experiment_09_Agent_Reliability/model_comparison/comparison_subset_240.md) uses only the corresponding 240 GPT-OSS trials. For both models each checked arm had 48/60 correct actions, 12 integrity refusals and zero wrong actions. Unchecked GPT-OSS and Qwen had 36 and 37 wrong actions, respectively. The first 142 Qwen trials used a 1,024-token completion ceiling and the following 98 used 1,000. Both segments had zero truncations. The subset was frozen after the first Qwen checkpoint and before the remaining subset calls. These are controlled synthetic tasks, with actual SQLite writes within the fictional sandbox.
 
+## E10 — integrity scope
+
+[Overall results](SynMem_Experiment_10_Integrity_Scope/full_e10/overall.csv) cover 128 matched blocks, 768 policy runs and 55,296 scheduled action opportunities. Each method has 9,216 opportunities. Direct and whole-state checking each produced 8,976 correct actions, zero wrong actions and 240 refusals. Selected versions produced 472 wrong actions, periodic sync 178, TTL 30 and unchecked memory 1,258. Whole-state traffic averaged 15,862.61 bytes per opportunity including pushes, compared with 586.03 for direct retrieval. Modeled median decision latency was 61.17 ms for whole state and 20.86 ms for direct. [Protocol](SynMem_Experiment_10_Integrity_Scope/PROTOCOL.md) specifies synthetic fault schedules and modeled RTT.
+
+## E11 — snapshot reuse
+
+The [complete audit](SynMem_Experiment_11_Snapshot_Reuse/full_e11/audit.json) covers 3,250 trials, including 50 offline controls. Across 177,860 scheduled queries per method, direct, scoped reuse, whole reuse and whole every-query each returned 177,760 correct answers and 100 refusals. Selected validation returned 133,320 correct answers, 44,440 wrong answers and 100 refusals. [Summary](SynMem_Experiment_11_Snapshot_Reuse/full_e11/summary.csv) reports paired seed intervals and [break-even tables](SynMem_Experiment_11_Snapshot_Reuse/full_e11/break_even.csv) identify tested joint wins. Warm costs exclude initial transfer. Cold costs include initial cache transfer and modeled setup RTT. The study uses immutable pinned snapshots, prepared indexes and modeled network latency. The optional 100,000-record stress extension remains unrun.
+
 ## Verification
 
 The artifact manifest records every included evidence file. Deep audits verify frozen configurations, engine hashes, matched inputs, response identities and scoring. Timings depend on hardware, system activity and provider/network behavior. The archived measurements and figures are the research record; fresh measurements are expected to vary.

@@ -239,6 +239,38 @@ python -X utf8 analyze.py --out repro_native
 
 A fresh full GPT-OSS run requires an authorized Groq credential in `SYNMEM_API_KEY` and about 408 requests. Run `python -X utf8 run.py --mode full --model openai/gpt-oss-120b --out repro_gptoss` and append `--resume` after a provider interruption. The archived transport scripts record the descriptive User-Agent and quota pacing outside the trial timers. Qwen's recorded subset was an amendment to an existing checkpoint. Its subset plan, per-response ceiling tags and dedicated transport script preserve that change. A fresh uniform-cap run would be a separate replication. The model provider receives synthetic prompts, and the agent's only tool side effect is an insert into its fictional local SQLite database.
 
+## E10 — integrity scope
+
+From `SynMem_Experiment_10_Integrity_Scope` run Python 3.10 or later.
+
+```bash
+python -m unittest discover -s tests -v
+python benchmark.py --mode smoke --out repro_smoke
+python analyze.py --out repro_smoke --pack
+python benchmark.py --mode full --out repro_full
+python analyze.py --out repro_full --pack
+```
+
+Use new output directories. Resume an interrupted full run with the identical command and `--resume`. The full experiment uses synthetic writer schedules and modeled network delays.
+
+## E11 — snapshot reuse
+
+From `SynMem_Experiment_11_Snapshot_Reuse` run the tests, smoke, pilot and full study. The full run includes expensive every-query hashing and can take an hour or longer.
+
+```bash
+python -m unittest discover -s tests -v
+python run.py --mode smoke --out repro_smoke
+python analyze.py --out repro_smoke
+python run.py --mode pilot --out repro_pilot
+python analyze.py --out repro_pilot
+python run.py --mode full --out repro_full
+python analyze.py --out repro_full
+```
+
+Resume with the identical full command and `--resume`. The analysis creates a review ZIP. Optional plots require `requirements-plot.txt` and `python plot.py --out repro_full`. The 100,000-record extension is available in the configuration and was outside the primary run.
+
 ## Analysis interpretation
 
 Report actual denominators, failures/refusals and exception logs for each workload. Use matched cost ratios within fixed strata. Distinguish logical SQL bytes from application-framed TCP bytes, added RTT from two-host LAN, consistency from freshness, and state restoration from tool-call correctness. E05's source-cluster bootstrap intervals are descriptive; reused prompts are shared responses. Timing, API response content and provider limits may differ on a repeat. Historical results should never be replaced with fresh measurements.
+
+E11 archived raw trials are compressed for GitHub. From the E11 folder run `python restore_trials.py` to restore and verify them before reanalysis.

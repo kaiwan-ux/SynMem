@@ -1,0 +1,33 @@
+{
+  "seeds": [
+    0
+  ],
+  "sizes": [
+    256
+  ],
+  "queries": [
+    1,
+    10
+  ],
+  "profiles": [
+    "clean",
+    "missing_override",
+    "corrupt",
+    "stale"
+  ],
+  "methods": [
+    "direct",
+    "selected",
+    "scoped_reuse",
+    "whole_reuse",
+    "whole_every_query"
+  ],
+  "patterns": [
+    "diverse"
+  ],
+  "rtt_ms": [
+    1,
+    20,
+    100
+  ]
+}

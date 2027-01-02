@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "expected_runs": 12,
+  "observed_runs": 12,
+  "matched_blocks": 2,
+  "missing_runs": 0,
+  "source_matches": true,
+  "mode": "smoke"
+}

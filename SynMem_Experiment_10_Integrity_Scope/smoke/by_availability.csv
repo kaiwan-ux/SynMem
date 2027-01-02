@@ -1,0 +1,7 @@
+method,online,opportunities,correct,wrong,refused,no_action
+Direct,True,36,36,0,0,0
+Periodic,True,36,36,0,0,0
+Selected versions,True,36,36,0,0,0
+TTL,True,36,36,0,0,0
+Unchecked,True,36,35,1,0,0
+Whole state,True,36,36,0,0,0

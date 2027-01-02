@@ -1,0 +1,55 @@
+{
+  "mode": "full",
+  "source_hash": "20b9ef7e03494bd714cd3cb4084d73da9f3c2efd28c3dc15c3ad472d8c2ecdd1",
+  "expected_runs": 768,
+  "methods": [
+    "Direct",
+    "Selected versions",
+    "Periodic",
+    "TTL",
+    "Whole state",
+    "Unchecked"
+  ],
+  "profiles": {
+    "clean": {
+      "write": 0.35,
+      "locality": 0.4,
+      "loss": 0,
+      "delay": 0,
+      "crash": 0,
+      "outage": 0
+    },
+    "loss": {
+      "write": 0.65,
+      "locality": 0.4,
+      "loss": 0.2,
+      "delay": 0.2,
+      "crash": 0,
+      "outage": 0
+    },
+    "restart": {
+      "write": 0.65,
+      "locality": 0.4,
+      "loss": 0.1,
+      "delay": 0.15,
+      "crash": 0.08,
+      "outage": 0
+    },
+    "mixed": {
+      "write": 0.8,
+      "locality": 0.4,
+      "loss": 0.2,
+      "delay": 0.2,
+      "crash": 0.08,
+      "outage": 0.12
+    }
+  },
+  "period": 8,
+  "ttl": 4,
+  "checkpoint": 8,
+  "python": "3.12.4 (tags/v3.12.4:8e8a4ba, Jun  6 2024, 19:30:16) [MSC v.1940 64 bit (AMD64)]",
+  "sqlite": "3.45.3",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cpu_count": 4,
+  "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel"
+}

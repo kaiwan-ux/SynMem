@@ -1,6 +1,6 @@
 # SynMem — experimental reproducibility artifact
 
-SynMem evaluates verified continuity of explicitly recorded agent memory using content-sensitive identifiers, invertible Bloom lookup tables (IBLTs), a complete-state certificate, and verified recovery. This repository contains the **experimental record from E01 through E09**, their native engine dependencies, configurations, raw measurements, analysis scripts, audits and figures.
+SynMem evaluates verified continuity of explicitly recorded agent memory using content-sensitive identifiers, invertible Bloom lookup tables (IBLTs), a complete-state certificate, and verified recovery. This repository contains the **experimental record from E01 through E11**, their native engine dependencies, configurations, raw measurements, analysis scripts, audits and figures.
 
 ## Start here
 
@@ -18,7 +18,7 @@ python verify_release.py
 
 This checks the published artifact and source hashes without running model inference or modifying archived experimental records. See the reproduction guide for deeper experiment-specific checks. Run fresh experiments in new output directories.
 
-## Experiments E01–E09
+## Experiments E01–E11
 
 | Study | Research question and principal evidence | Run files |
 |---|---|---|
@@ -34,6 +34,10 @@ This checks the published artifact and source hashes without running model infer
 | **E08 — Strong baselines** | 1,326 recovery executions, 162 ablations and 216 durable writes. All ten methods recovered every primary case exactly. Several strong baselines outperformed the historical hybrid in matched comparisons. | [Protocol](SynMem_Experiment_08/PROTOCOL.md) · [Findings](SynMem_Experiment_08/results/findings.md) |
 | **E09 — Slot recovery** | 3,850 executions. The candidate recovered all 340 recoverable cases and made no wrong releases. It failed performance thresholds against six of seven external baselines. | [Protocol](SynMem_Experiment_09_Slot_Recovery/PROTOCOL.md) · [Results](SynMem_Experiment_09_Slot_Recovery/results/summary.md) |
 | **E09 — Agent reliability** | GPT-OSS 120B completed 480 trials. Qwen 3.8 27B completed a balanced 240-trial subset. On the matched subset, each checked method yielded 48/60 correct actions and zero wrong actions for both models. | [Protocol](SynMem_Experiment_09_Agent_Reliability/PROTOCOL.md) · [GPT-OSS](SynMem_Experiment_09_Agent_Reliability/full_gptoss/findings.md) · [Qwen audit](SynMem_Experiment_09_Agent_Reliability/full_qwen/subset_status.json) · [Matched comparison](SynMem_Experiment_09_Agent_Reliability/model_comparison/comparison_subset_240.md) |
+
+
+| **E10 — Integrity scope** | 768 policy runs and 55,296 action opportunities. Whole-state and direct retrieval had zero wrong actions. Direct retrieval cost less in the controlled workload. | [Protocol](SynMem_Experiment_10_Integrity_Scope/PROTOCOL.md) · [Results](SynMem_Experiment_10_Integrity_Scope/full_e10/overall.csv) |
+| **E11 — Snapshot reuse** | 3,250 trials, including offline controls. Scoped and whole-state reuse recovered correct answers under pinned snapshots. Costs depend on burst size and preparation. | [Design](SynMem_Experiment_11_Snapshot_Reuse/README.md) · [Audit](SynMem_Experiment_11_Snapshot_Reuse/full_e11/audit.json) · [Summary](SynMem_Experiment_11_Snapshot_Reuse/full_e11/summary.csv) |
 
 ## Artifact scope
 

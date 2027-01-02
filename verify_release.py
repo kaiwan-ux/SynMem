@@ -84,6 +84,13 @@ for name in ('smoke','pilot','main','large'):
             if (p/file).is_file():shutil.copy2(p/file,copied/file)
         audit(copied)
 """)
+    for folder, audit_file, count in (
+        ("SynMem_Experiment_10_Integrity_Scope", "full_e10/validation.json", 768),
+        ("SynMem_Experiment_11_Snapshot_Reuse", "full_e11/audit.json", 3250),
+    ):
+        report = json.loads((ROOT / folder / audit_file).read_text(encoding="utf8"))
+        assert report.get("observed_runs", report.get("trials")) == count
+        assert report.get("status") == "complete" or report.get("passed") is True
     verify_manifest()
     print("All offline experiment checks passed. Archived bytes are unchanged.", flush=True)
 
